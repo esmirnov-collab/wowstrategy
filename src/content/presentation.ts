@@ -1,0 +1,133 @@
+export type PresentationSlide = {
+  id: string;
+  kicker: string;
+  title: string;
+  statement: string;
+  points: string[];
+  href: string;
+  detailLabel: string;
+  accent: "teal" | "purple" | "orange";
+};
+
+export const presentationSlides: PresentationSlide[] = [
+  {
+    id: "thesis",
+    kicker: "01 / Главный тезис",
+    title: "Надёжная транзакция → рабочее место закупщика → открытая экосистема.",
+    statement: "Platform должна превращать существующий спрос в реализованный GMV, повторяемый бюджет и ликвидную экосистему — без смешения с managed-направлениями.",
+    points: ["Direct self-service", "Агентская платформа", "UGC как gated upside"],
+    href: "/",
+    detailLabel: "Открыть стратегическую страницу",
+    accent: "teal",
+  },
+  {
+    id: "scope",
+    kicker: "02 / Граница стратегии",
+    title: "Platform P&L отделён от Full Service и managed UGC.",
+    statement: "В базовую модель входят direct self-service и агентства. UGC на платформе присоединяется только после прохождения пилотных ворот.",
+    points: ["Не засчитывать перевод self-service в managed", "Не смешивать GMV/GP/CM направлений", "Открытая работа с брендами без account protection"],
+    href: "/appendix",
+    detailLabel: "Открыть границы и определения",
+    accent: "orange",
+  },
+  {
+    id: "economics",
+    kicker: "03 / Финансовые пороги",
+    title: "Путь задают уровни устойчивости, а не мультипликаторы.",
+    statement: "Текущий коридор, ТБУ Уровня 1, целевой выходной темп и ТБУ Уровня 2 дают общую проверяемую финансовую рамку.",
+    points: ["ТБУ Уровня 1: ~8,10 млн ₽ GMV / мес.", "Целевой выходной темп: ~14,91 млн ₽ GMV / мес.", "ТБУ Уровня 2: ~29,69 млн ₽ GMV / мес."],
+    href: "/economics",
+    detailLabel: "Открыть экономику Platform",
+    accent: "purple",
+  },
+  {
+    id: "metrics",
+    kicker: "04 / Дерево метрик",
+    title: "GMV — результат спроса, исполнения, удержания и качества монетизации.",
+    statement: "Каждая инициатива должна сдвигать узел дерева: Demand ARPU, Fill Rate, Retention, Supply reliability, Take Rate или CM%.",
+    points: ["Deposit ≠ GMV", "Unmet Supply Demand уменьшает Demand ARPU", "Take Rate не равен GP Margin и CM%"],
+    href: "/metric-tree",
+    detailLabel: "Открыть интерактивное дерево",
+    accent: "teal",
+  },
+  {
+    id: "direct",
+    kicker: "05 / Direct self-service",
+    title: "Главная ближайшая ставка — реализовать уже созданный спрос.",
+    statement: "Потери между депозитом, заявкой и публикацией важнее нового acquisition, пока Fill Rate и первый успешный пост не стали надёжными.",
+    points: ["Fill Rate: 59% в октябре 2026", "auto-timeout — 51,9% отмен", "Retention разделяется на Activity и Cash"],
+    href: "/direct",
+    detailLabel: "Открыть диагноз direct",
+    accent: "teal",
+  },
+  {
+    id: "agency",
+    kicker: "06 / Агентства",
+    title: "Agency Workspace создаёт портфельный GMV без масштабирования ручного аккаунтинга.",
+    statement: "Роли, мульти-ИНН, повтор кампании, документы и портфельная аналитика решают операционную сложность для digital- и growth-агентств.",
+    points: ["~30% GMV целевого run-rate", "CM% агентств контролируется отдельно", "Удержание через продукт, экономику и качество"],
+    href: "/agencies",
+    detailLabel: "Открыть агентскую платформу",
+    accent: "purple",
+  },
+  {
+    id: "ugc",
+    kicker: "07 / UGC на платформе",
+    title: "UGC — пилот с отдельными воротами ликвидности и unit-экономики.",
+    statement: "Marketplace не становится источником base GMV, пока не доказаны спрос, Supply, права, приёмка, отмены, поддержка и CM заказа.",
+    points: ["base P&L: 0", "Без скрытого managed delivery", "Продолжить / скорректировать / остановить по воротам"],
+    href: "/ugc-platform",
+    detailLabel: "Открыть условия UGC-пилота",
+    accent: "orange",
+  },
+  {
+    id: "supply",
+    kicker: "08 / Supply и соцсети",
+    title: "Приоритет — покрытие реализуемого спроса, а не число карточек.",
+    statement: "Telegram — основная сеть. VK развивает Supply, MAX проверяет спрос, нативные форматы развиваются выборочно; Дзен и ОК не обогащаются без отдельного решения.",
+    points: ["Портфель: 6 месяцев, direct + агентства", "TG: 60,2% GMV", "Data Coverage: TG ≥80%; VK/MAX ≥50%"],
+    href: "/supply",
+    detailLabel: "Открыть Supply-портфель",
+    accent: "teal",
+  },
+  {
+    id: "data",
+    kicker: "09 / Данные и модели оплаты",
+    title: "Данные сначала снижают неопределённость внутри сделки.",
+    statement: "Единые определения и правила предшествуют бенчмаркам, рекомендациям и помощнику. CPP — ядро; CPV, CPA и RevShare зависят от готовности данных.",
+    points: ["Объяснение и ручной override", "Без гарантии продаж и black-box scoring", "Reinvestment: +5% с anti-fraud контролями"],
+    href: "/data",
+    detailLabel: "Открыть data foundation",
+    accent: "purple",
+  },
+  {
+    id: "portfolio",
+    kicker: "10 / Портфель инициатив",
+    title: "Инициативы разделены на «сейчас», «далее» и «после доказательства».",
+    statement: "Нельзя складывать эффекты инициатив, которые воздействуют на один Fill Rate, Retention или CM. Управляется целевое значение драйвера и sensitivity analysis.",
+    points: ["Сейчас: реализация спроса и data contracts", "Далее: повторяемость и Agency Workspace", "После доказательства: UGC, рекомендации, reinvestment"],
+    href: "/roadmap",
+    detailLabel: "Открыть квартальную программу",
+    accent: "orange",
+  },
+  {
+    id: "execution",
+    kicker: "11 / Исполнение",
+    title: "Микрокоманда повышает скорость проверки ценности, а не число выпущенных функций.",
+    statement: "Техлид, AI full-stack, продуктовые контрибьюторы, QA и DevOps измеряют problem-to-release, first impact, качество и долю релизов с доказанным эффектом.",
+    points: ["Тот же R&D-бюджет", "Короткий цикл проблема → релиз → измерение", "Ручная корректировка и управляемый риск"],
+    href: "/governance",
+    detailLabel: "Открыть контур управления",
+    accent: "purple",
+  },
+  {
+    id: "governance",
+    kicker: "12 / Решения",
+    title: "Ритм управления превращает стратегию в последовательность проверяемых ставок.",
+    statement: "Еженедельный контроль исполнения, ежемесячная экономика и удержание, ежеквартальные metric contracts и gates создают дисциплину решений.",
+    points: ["Продолжить", "Скорректировать", "Остановить"],
+    href: "/governance",
+    detailLabel: "Открыть решения фаундера",
+    accent: "teal",
+  },
+];

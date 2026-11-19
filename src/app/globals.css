@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --background: #0a1220;
+  --foreground: #f3f7fb;
+  --card: #15243c;
+  --card-foreground: #f3f7fb;
+  --popover: #101b30;
+  --popover-foreground: #f3f7fb;
+  --primary: #36d5c5;
+  --primary-foreground: #0a1220;
+  --secondary: #1b2d4b;
+  --secondary-foreground: #f3f7fb;
+  --muted: #1b2d4b;
+  --muted-foreground: #a8b8cd;
+  --accent: #1b2d4b;
+  --accent-foreground: #f3f7fb;
+  --destructive: #ff6d7b;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #8064ff;
+  --radius: 0.8rem;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --wb-navy: #0a1220;
+  --wb-card: #15243c;
+  --wb-card-2: #1b2d4b;
+  --wb-white: #f3f7fb;
+  --wb-muted: #a8b8cd;
+  --wb-purple: #8064ff;
+  --wb-teal: #36d5c5;
+  --wb-orange: #ffb35a;
+  --wb-red: #ff6d7b;
+  --wb-blue: #5ca8ff;
+  --wb-green: #69d688;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--wb-navy); }
+body { background: var(--wb-navy); color: var(--wb-white); }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(128, 100, 255, 0.42); color: white; }
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+}
+
+.wb-page-shell {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.wb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--wb-teal);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wb-page-title {
+  color: white;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.react-flow__controls { box-shadow: none !important; }
+.react-flow__controls-button { border-bottom-color: rgba(255,255,255,.1) !important; }
+.react-flow__minimap { border-radius: .75rem; overflow: hidden; }
+
+@media (min-width: 768px) {
+  .wb-page-shell { padding: 2.5rem 2rem; }
+}
+
+@media print {
+  aside, header, .react-flow__controls, .react-flow__minimap { display: none !important; }
+  .wb-page-shell { width: 100%; padding: 0; }
+}

@@ -81,6 +81,25 @@ export const metricNodeSchema = z.object({
 
 export const metricEdgeSchema = z.tuple([z.string().min(1), z.string().min(1)]);
 
+export const initiativeImpactSchema = z.object({
+  metric: z.string().min(1),
+  range: z.string().min(1),
+  basis: z.string().min(1),
+});
+
+export const initiativeOverlapSchema = z.object({
+  driverGroup: z.string().min(1),
+  overlapsWith: z.array(z.string().min(1)),
+  rule: z.string().min(1),
+});
+
+export const quarterlyPathSchema = z.object({
+  Q1: z.string().min(1),
+  Q2: z.string().min(1),
+  Q3: z.string().min(1),
+  Q4: z.string().min(1),
+});
+
 export const initiativeSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -94,6 +113,9 @@ export const initiativeSchema = z.object({
   sourceId: z.string().min(1),
   threshold: z.string().min(1),
   description: z.string().min(1),
+  potentialImpact: initiativeImpactSchema,
+  overlap: initiativeOverlapSchema,
+  quarterlyPath: quarterlyPathSchema,
 });
 
 export const evidenceRecordSchema = z.object({
@@ -104,6 +126,8 @@ export const evidenceRecordSchema = z.object({
   source: z.string().min(1),
   coverage: z.string().min(1),
   note: z.string().min(1),
+  sourceUrl: z.string().url().optional(),
+  sourceRange: z.string().min(1).optional(),
 });
 
 export const presentationSlideSchema = z.object({

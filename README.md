@@ -2,7 +2,7 @@
 
 Внутренний интерактивный стратегический портал WOWBlogger Platform. Это не публичный маркетинговый сайт и не BI-система: портал связывает финансовые пороги, дерево метрик, продуктовые инициативы, квартальные решения и полноэкранный режим защиты.
 
-**Статус MVP:** содержательные разделы, интерактивные фильтры, deep-link между инициативой и метрикой, портфель сетей, evidence registry, Zod-проверка контента и режим `/present` реализованы. PDF/PPTX-экспорт и live-DWH остаются следующими этапами.
+**Статус MVP:** содержательные разделы, интерактивные фильтры, deep-link между инициативой и метрикой, портфель сетей, evidence registry, Zod-проверка контента и режим `/present` реализованы. Текущий source of truth экономики — контрактная вкладка `portal_economics` в Google Sheets; портал использует проверенный snapshot, а live-витрина Metabase остаётся следующим этапом. PDF/PPTX-экспорт также остаётся следующим этапом.
 
 ## Быстрый старт локально
 
@@ -65,7 +65,7 @@ npm run start
 | Маршрут | Содержание |
 |---|---|
 | `/` | Стратегический тезис, финансовые пороги, направления Platform |
-| `/economics` | Граница Platform P&L, пороги и интерактивные сегменты экономики |
+| `/economics` | Top-down пороги, граница Platform P&L, source contract Google Sheets, sensitivity run-rate и интерактивные сегменты экономики |
 | `/metric-tree` | React Flow-дерево метрик; поддерживает deep-link вида `?metric=fill-rate` |
 | `/direct` | Воронка, отмены, Fill Rate, retention и direct-инициативы |
 | `/agencies` | Agency Workspace, экономика и инициативы агентств |
@@ -84,9 +84,9 @@ npm run start
 
 | Что изменяется | Источник истины |
 |---|---|
-| Финансовые пороги, определения GMV/GP/Adjusted GP/CM/Take Rate, unit-экономика, сеть/GMV/GP | `src/content/finance.ts` |
+| Финансовые пороги, contract Google Sheets, sensitivity, определения GMV/GP/Adjusted GP/CM/Take Rate, unit-экономика, сеть/GMV/GP | `src/content/finance.ts` |
 | Метрики, формулы, связи дерева | `src/content/metrics.ts` |
-| Инициативы, evidence, квартал и deep-link метрики | `src/content/initiatives.ts` |
+| Инициативы, evidence, диапазоны сдвига драйвера, пересечения, квартальный путь и deep-link метрики | `src/content/initiatives.ts` |
 | Диагнозы, roadmap, governance, модели оплаты, определения | `src/content/strategy-pages.ts` |
 | Экраны `/present` | `src/content/presentation.ts` |
 | Навигация, название, версия | `src/content/navigation.ts` |
@@ -116,7 +116,8 @@ npm run test:qa
 - [`docs/08_AGENT_HANDOFF.md`](docs/08_AGENT_HANDOFF.md) — инструкция для ИИ-агента;
 - [`docs/09_LOCAL_RUNBOOK.md`](docs/09_LOCAL_RUNBOOK.md) — локальный запуск и диагностика;
 - [`docs/10_BROWSER_PRINT_QA.md`](docs/10_BROWSER_PRINT_QA.md) — покрытие и результат browser/print QA;
-- [`docs/11_PRESENTATION_SPEAKER_GUIDE.md`](docs/11_PRESENTATION_SPEAKER_GUIDE.md) — сценарий защиты: экран за экраном, вопросы фаундеру и ответы на сложные вопросы.
+- [`docs/11_PRESENTATION_SPEAKER_GUIDE.md`](docs/11_PRESENTATION_SPEAKER_GUIDE.md) — сценарий защиты: экран за экраном, вопросы фаундеру и ответы на сложные вопросы;
+- [`docs/12_PRESENTATION_NARRATIVE_AUDIT.md`](docs/12_PRESENTATION_NARRATIVE_AUDIT.md) — аудит связности цели, обоснования, пути и белых пятен доверия; отражает применённые усиления.
 
 Перед работой ИИ-агента откройте также [`AGENTS.md`](AGENTS.md). Он содержит обязательные стратегические ограничения и безопасный порядок внесения изменений.
 

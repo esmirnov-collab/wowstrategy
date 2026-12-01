@@ -8,15 +8,50 @@ export type EvidenceRecord = {
   source: string;
   coverage: string;
   note: string;
+  sourceUrl?: string;
+  sourceRange?: string;
 };
 
 /**
  * Реестр показывает происхождение ключевых чисел и управленческих предпосылок.
- * Это не внешний data warehouse: ссылки ведут на согласованные внутренние срезы
- * и модель, из которой собран MVP. При подключении DWH `source` заменяется на
- * конкретный dataset / view, а идентификатор записи сохраняется.
+ * Google Sheets — временный source of truth экономики. В портале хранится
+ * проверенный content snapshot его contract-вкладки; при переходе на Metabase
+ * источник заменяется, а стабильный ID записи сохраняется.
  */
 export const evidenceRegistry: EvidenceRecord[] = [
+  {
+    id: "sheets-portal-economics",
+    area: "Финансы",
+    evidence: "Факт",
+    period: "Снимок 19 ноября 2026; месячные уровни",
+    source: "Google Sheets · wow_unit_economics / portal_economics",
+    sourceUrl: "https://docs.google.com/spreadsheets/d/10Vq0KRlbYD_YFt9F0PcNmLWFbcTfPmk0z8aldsg27rI/edit",
+    sourceRange: "portal_economics!A6:K16",
+    coverage: "Текущий коридор, ТБУ-1, top-down ориентир 2027, ТБУ-2 и отдельная sensitivity включённых гипотез",
+    note: "Контракт отделяет финансовые ориентиры от run-rate моделирования. Следующий источник — согласованная витрина Metabase с теми же ID и границами scope.",
+  },
+  {
+    id: "sheets-unit-economics",
+    area: "Финансы",
+    evidence: "Расчёт",
+    period: "Модель 2026–2027; снимок 19 ноября 2026",
+    source: "Google Sheets · wow_unit_economics / unit_SS",
+    sourceUrl: "https://docs.google.com/spreadsheets/d/10Vq0KRlbYD_YFt9F0PcNmLWFbcTfPmk0z8aldsg27rI/edit",
+    sourceRange: "unit_SS!A1:U40",
+    coverage: "Юниты direct: новые и повторные; агентства; целевой выходной темп по направлениям",
+    note: "Используется для разложения top-down ориентира на direct и агентства. Это рабочая модель, не сумма инициатив и не прогноз от backlog.",
+  },
+  {
+    id: "sheets-weekly-2026",
+    area: "Direct",
+    evidence: "Факт",
+    period: "Операционный weekly-срез 2026; снимок 19 ноября 2026",
+    source: "Google Sheets · wow_unit_economics / weekly и Метрики_weekly",
+    sourceUrl: "https://docs.google.com/spreadsheets/d/10Vq0KRlbYD_YFt9F0PcNmLWFbcTfPmk0z8aldsg27rI/edit",
+    sourceRange: "weekly!A1:P18; Метрики_weekly!A1:M24",
+    coverage: "Определения Fill Rate, auto-timeout, TTFL/TTNFL, Data Coverage и текущие продуктовые рычаги",
+    note: "Недельный срез не подменяет месячный финансовый факт. Для GMV нужен статус published и единый период/сегмент.",
+  },
   {
     id: "finance-current-2026",
     area: "Финансы",
@@ -24,7 +59,7 @@ export const evidenceRegistry: EvidenceRecord[] = [
     period: "Октябрь–ноябрь 2026",
     source: "Внутренний финансовый срез Platform",
     coverage: "Текущий рабочий коридор GMV и CM",
-    note: "Учитывать эффект дожига холдов; депозит не равен GMV.",
+    note: "Исторический ID сохранён для совместимости. Текущий переносимый контракт зафиксирован в sheets-portal-economics; депозит не равен GMV.",
   },
   {
     id: "threshold-level-1",
@@ -39,10 +74,10 @@ export const evidenceRegistry: EvidenceRecord[] = [
     id: "platform-run-rate-2027",
     area: "Финансы",
     evidence: "Допущение",
-    period: "Целевой выходной темп 2027",
+    period: "Top-down ориентир 2027",
     source: "Рабочая стратегическая модель",
     coverage: "Direct, агентства и CM Platform",
-    note: "Проверяется через драйверы Fill Rate, Retention, Supply и cost-to-serve.",
+    note: "Не является run-rate со включёнными фичами. Проверяется через драйверы Fill Rate, Retention, Supply и cost-to-serve.",
   },
   {
     id: "threshold-level-2",

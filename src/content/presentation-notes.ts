@@ -9,9 +9,9 @@ export type PresentationNote = {
 export const presentationNotes: PresentationNote[] = [
   {
     slideId: "thesis",
-    talkTrack: "Начните не с обещания кратного роста, а с перехода от транзакции к повторяемому рабочему месту закупщика. Это объясняет порядок ставок: сначала надёжность, затем повторяемость, затем экосистема.",
-    founderQuestion: "Согласны ли мы с тем, что ближайшая цель — качество реализованного спроса, а не новый трафик любой ценой?",
-    sourceIds: ["platform-run-rate-2027", "governance-model-2027"],
+    talkTrack: "Сразу соедините три уровня: продуктовая цель — рабочее место закупщика; ближайшая цель — не терять уже созданный спрос; горизонт — top-down ориентир 2027. Это не прогноз и не сумма функций. Отсюда порядок: надёжность, повторяемость, затем экосистема.",
+    founderQuestion: "Согласны ли мы, что ближайшая цель — качество реализованного спроса, а не новый трафик любой ценой?",
+    sourceIds: ["sheets-portal-economics", "governance-model-2027"],
   },
   {
     slideId: "scope",
@@ -21,9 +21,9 @@ export const presentationNotes: PresentationNote[] = [
   },
   {
     slideId: "economics",
-    talkTrack: "Пороги нужны не как прогноз, а как язык решений. У каждого порога есть необходимый CM и продуктовые драйверы, поэтому обсуждение не сводится к одной цифре GMV.",
+    talkTrack: "Пороги нужны не как прогноз, а как язык решений. Прямой и агентский микс объясняет top-down ориентир; UGC в base равен нулю. Отдельно покажите sensitivity включённых гипотез: она проверяет взаимодействие драйверов, но не становится целью.",
     founderQuestion: "Какая следующая финансовая граница должна быть главным ориентиром ближайшего управленческого цикла?",
-    sourceIds: ["finance-current-2026", "threshold-level-1", "platform-run-rate-2027", "threshold-level-2"],
+    sourceIds: ["sheets-portal-economics", "sheets-unit-economics"],
   },
   {
     slideId: "metrics",
@@ -63,9 +63,9 @@ export const presentationNotes: PresentationNote[] = [
   },
   {
     slideId: "portfolio",
-    talkTrack: "Статус инициативы — это не дата в backlog. Он фиксирует уровень доказательности и то, какое решение возможно по результату: продолжить, скорректировать или остановить.",
+    talkTrack: "Карточки не обещают сложить GMV. Каждая показывает диапазон сдвига драйвера, основание, пересечение с другими ставками и квартальную проверку. Нужен один итоговый metric contract на driverGroup, а не сумма красивых эффектов.",
     founderQuestion: "Какие инициативы требуют отдельного gate до перехода из «после доказательства» в рабочий план?",
-    sourceIds: ["governance-model-2027", "ugc-pilot-framework"],
+    sourceIds: ["sheets-portal-economics", "governance-model-2027", "ugc-pilot-framework"],
   },
   {
     slideId: "execution",

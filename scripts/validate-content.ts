@@ -4,6 +4,7 @@ import {
   financialThresholds,
   currentFunnel,
   networkPortfolio,
+  scenarioSensitivity,
 } from "../src/content/finance";
 import { evidenceRegistry } from "../src/content/evidence-registry";
 import { initiatives } from "../src/content/initiatives";
@@ -25,6 +26,7 @@ import {
   networkPortfolioSchema,
   presentationSlideSchema,
   presentationNoteSchema,
+  quarterSchema,
 } from "../src/lib/content-schemas";
 import { z } from "zod";
 
@@ -69,6 +71,7 @@ const registry = parse("evidenceRegistry", z.array(evidenceRecordSchema).min(1),
 const nodes = parse("metricNodes", z.array(metricNodeSchema).min(1), metricNodes);
 const edges = parse("metricEdges", z.array(metricEdgeSchema), metricEdges);
 const initiativeRecords = parse("initiatives", z.array(initiativeSchema).min(1), initiatives);
+const sensitivities = parse("scenarioSensitivity", z.array(z.object({ quarter: quarterSchema, activeHypotheses: z.number().int().nonnegative(), fillRate: z.string().min(1), retention: z.string().min(1), cmRate: z.string().min(1), gmv: z.string().min(1), cm: z.string().min(1), versusLevel1: z.string().min(1), sourceId: z.string().min(1) })).length(4), scenarioSensitivity);
 const slides = parse("presentationSlides", z.array(presentationSlideSchema).min(1), presentationSlides);
 const notes = parse("presentationNotes", z.array(presentationNoteSchema).min(1), presentationNotes);
 const nav = parse("navigation", z.array(navigationItemSchema).min(1), navigation);
@@ -123,7 +126,17 @@ if (nodes) {
   }
 }
 
-if (initiativeRecords) unique("initiatives.id", initiativeRecords.map((item) => item.id));
+if (initiativeRecords) {
+  unique("initiatives.id", initiativeRecords.map((item) => item.id));
+  const initiativeIds = new Set(initiativeRecords.map((item) => item.id));
+  for (const initiative of initiativeRecords) {
+    for (const id of initiative.overlap.overlapsWith) {
+      if (!initiativeIds.has(id)) errors.push(`initiatives.${initiative.id}: overlap «${id}» не существует.`);
+      if (id === initiative.id) errors.push(`initiatives.${initiative.id}: инициатива не может пересекаться сама с собой.`);
+    }
+  }
+}
+if (sensitivities) unique("scenarioSensitivity.quarter", sensitivities.map((item) => item.quarter));
 if (slides) unique("presentationSlides.id", slides.map((item) => item.id));
 if (notes) unique("presentationNotes.slideId", notes.map((item) => item.slideId));
 if (slides && notes) {
@@ -144,6 +157,7 @@ if (economics) verifySourceReferences("directionEconomics", economics, sourceIds
 if (networks) verifySourceReferences("networkPortfolio", networks, sourceIds);
 if (nodes) verifySourceReferences("metricNodes", nodes, sourceIds);
 if (initiativeRecords) verifySourceReferences("initiatives", initiativeRecords, sourceIds);
+if (sensitivities) verifySourceReferences("scenarioSensitivity", sensitivities, sourceIds);
 if (notes) {
   for (const note of notes) {
     for (const sourceId of note.sourceIds) {

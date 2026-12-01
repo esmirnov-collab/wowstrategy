@@ -114,22 +114,50 @@ export const financialMetricContracts: FinancialMetricContract[] = [
   },
 ];
 
+
+export type EconomicsDataSource = {
+  id: string;
+  label: string;
+  status: string;
+  refreshedAt: string;
+  location: string;
+  sourceUrl: string;
+  sourceRange: string;
+  migration: string;
+};
+
+/**
+ * Временный data contract: Google Sheets остаётся текущим источником экономики.
+ * Портал отображает проверенный snapshot contract-вкладки, а не пытается
+ * выполнять браузерные запросы с доступом пользователя к таблице.
+ */
+export const economicsDataSource: EconomicsDataSource = {
+  id: "sheets-portal-economics",
+  label: "Google Sheets · wow_unit_economics",
+  status: "Временный source of truth",
+  refreshedAt: "19 ноября 2026",
+  location: "portal_economics",
+  sourceUrl: "https://docs.google.com/spreadsheets/d/10Vq0KRlbYD_YFt9F0PcNmLWFbcTfPmk0z8aldsg27rI/edit",
+  sourceRange: "portal_economics!A6:K16",
+  migration: "При готовности Metabase заменяет источник и refresh-механику, не меняя определения, scope и стабильные ID метрик.",
+};
+
 export const financialThresholds = [
   {
     id: "current",
-    sourceId: "finance-current-2026",
-    label: "Текущий коридор",
-    gmv: "2,5–3,2 млн ₽",
-    gmvValue: 3.0,
+    sourceId: "sheets-portal-economics",
+    label: "Текущий рабочий коридор",
+    gmv: "2,46–3,20 млн ₽",
+    gmvValue: 3.202537,
     cm: "0,38–0,52 млн ₽",
-    cmValue: 0.45,
-    detail: "Фактические последние месяцы; учитывается эффект дожига холдов.",
+    cmValue: 0.517936,
+    detail: "Факт / оценка последних месяцев; дожиг холдов не подменяет новый спрос.",
     tone: "muted",
     evidence: "Факт" as Evidence,
   },
   {
     id: "level-1",
-    sourceId: "threshold-level-1",
+    sourceId: "sheets-portal-economics",
     label: "ТБУ Уровня 1",
     gmv: "8,10 млн ₽",
     gmvValue: 8.1,
@@ -141,19 +169,19 @@ export const financialThresholds = [
   },
   {
     id: "target",
-    sourceId: "platform-run-rate-2027",
-    label: "Целевой выходной темп",
+    sourceId: "sheets-portal-economics",
+    label: "Top-down ориентир 2027",
     gmv: "14,91 млн ₽",
     gmvValue: 14.91,
     cm: "3,13 млн ₽",
     cmValue: 3.13,
-    detail: "Положительный и существенный операционный результат Уровня 1.",
+    detail: "Ориентир от ТБУ и ограничений; не сумма инициатив и не feature run-rate.",
     tone: "purple",
     evidence: "Допущение" as Evidence,
   },
   {
     id: "level-2",
-    sourceId: "threshold-level-2",
+    sourceId: "sheets-portal-economics",
     label: "ТБУ Уровня 2",
     gmv: "29,69 млн ₽",
     gmvValue: 29.69,
@@ -168,7 +196,7 @@ export const financialThresholds = [
 export const directionEconomics = [
   {
     id: "new-direct",
-    sourceId: "platform-run-rate-2027",
+    sourceId: "sheets-unit-economics",
     name: "Новые прямые клиенты",
     units: "165 клиентов",
     gmv: "3,49 млн ₽",
@@ -180,7 +208,7 @@ export const directionEconomics = [
   },
   {
     id: "repeat-direct",
-    sourceId: "platform-run-rate-2027",
+    sourceId: "sheets-unit-economics",
     name: "Повторные прямые клиенты",
     units: "140 клиентов",
     gmv: "6,99 млн ₽",
@@ -192,7 +220,7 @@ export const directionEconomics = [
   },
   {
     id: "direct-total",
-    sourceId: "platform-run-rate-2027",
+    sourceId: "sheets-unit-economics",
     name: "Прямой self-service",
     units: "305 клиентов",
     gmv: "10,48 млн ₽",
@@ -204,7 +232,7 @@ export const directionEconomics = [
   },
   {
     id: "agency",
-    sourceId: "agency-model-2027",
+    sourceId: "sheets-unit-economics",
     name: "Агентская платформа",
     units: "25 агентств",
     gmv: "4,44 млн ₽",
@@ -226,6 +254,31 @@ export const directionEconomics = [
     color: "orange",
     evidence: "Пилот" as Evidence,
   },
+];
+
+
+export type ScenarioSensitivity = {
+  quarter: "Q1" | "Q2" | "Q3" | "Q4";
+  activeHypotheses: number;
+  fillRate: string;
+  retention: string;
+  cmRate: string;
+  gmv: string;
+  cm: string;
+  versusLevel1: string;
+  sourceId: string;
+};
+
+/**
+ * Bottom-up sensitivity of hypotheses currently enabled in `моделирование`.
+ * It exists to test driver interactions; it neither becomes a top-down target
+ * nor allows initiatives to be summed as promised financial contribution.
+ */
+export const scenarioSensitivity: ScenarioSensitivity[] = [
+  { quarter: "Q1", activeHypotheses: 10, fillRate: "79,8%", retention: "53,46%", cmRate: "19,92%", gmv: "9,14 млн ₽", cm: "1,82 млн ₽", versusLevel1: "+1,04 млн ₽ GMV · +0,20 млн ₽ CM", sourceId: "sheets-portal-economics" },
+  { quarter: "Q2", activeHypotheses: 11, fillRate: "79,8%", retention: "55,86%", cmRate: "20,32%", gmv: "11,59 млн ₽", cm: "2,36 млн ₽", versusLevel1: "+3,49 млн ₽ GMV · +0,74 млн ₽ CM", sourceId: "sheets-portal-economics" },
+  { quarter: "Q3", activeHypotheses: 11, fillRate: "79,8%", retention: "55,86%", cmRate: "20,32%", gmv: "11,59 млн ₽", cm: "2,36 млн ₽", versusLevel1: "+3,49 млн ₽ GMV · +0,74 млн ₽ CM", sourceId: "sheets-portal-economics" },
+  { quarter: "Q4", activeHypotheses: 11, fillRate: "79,8%", retention: "55,86%", cmRate: "20,32%", gmv: "11,59 млн ₽", cm: "2,36 млн ₽", versusLevel1: "+3,49 млн ₽ GMV · +0,74 млн ₽ CM", sourceId: "sheets-portal-economics" },
 ];
 
 export const currentFunnel = [

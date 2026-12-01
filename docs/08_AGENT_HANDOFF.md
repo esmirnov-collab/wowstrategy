@@ -2,7 +2,7 @@
 
 ## 1. Цель проекта
 
-`wowblogger-platform-strategy` — статический Next.js-портал для обсуждения стратегии WOWBlogger Platform. Он не подключён к production-данным и не запускает кампании. Его задача — хранить одну согласованную модель финансовых порогов, метрик, инициатив и решений.
+`wowblogger-platform-strategy` — статический Next.js-портал для обсуждения стратегии WOWBlogger Platform. Он не подключён к production-данным и не запускает кампании. Текущий временный source of truth экономики — contract-вкладка `portal_economics` в Google Sheets; в репозитории используется проверенный snapshot без browser-доступа к таблице. Его задача — хранить одну согласованную модель финансовых порогов, метрик, инициатив и решений.
 
 Основной пользователь проходит `/present`, затем при споре переходит к `/economics`, `/metric-tree` или странице направления.
 
@@ -11,7 +11,7 @@
 ### Реализовано
 
 - 13 статических App Router-маршрутов;
-- финансовые пороги и unit-экономика направлений;
+- top-down финансовые пороги, unit-экономика направлений и отдельная sensitivity run-rate включённых гипотез;
 - React Flow-дерево причинных метрик;
 - deep-link: инициатива → `/metric-tree?metric=<metricId>`;
 - интерактивный выбор сегмента Platform на `/economics`;
@@ -52,9 +52,9 @@ src/components/strategy/         Карточки, фильтры инициат
 src/components/metric-tree/      React Flow canvas и detail panel
 src/components/presentation/     Клиентская навигация режима защиты
 src/components/charts/           Пороговый график, воронка, отмены
-src/content/finance.ts           Пороги, финансовые определения, unit-экономика, funnel, портфель соцсетей
+src/content/finance.ts           Пороги, source contract Google Sheets, sensitivity, определения, unit-экономика, funnel, сети
 src/content/metrics.ts           Узлы, рёбра, формулы и риски дерева
-src/content/initiatives.ts       Инициативы, metric ID, квартал, evidence, gate
+src/content/initiatives.ts       Инициативы, metric ID, диапазон драйвера, пересечения, квартальный путь, evidence, gate
 src/content/strategy-pages.ts    Смысловые блоки остальных экранов
 src/content/presentation.ts      Двенадцать экранов режима защиты
 src/content/presentation-notes.ts Заметки спикера, вопросы и source IDs
@@ -82,8 +82,8 @@ src/app/globals.css              Токены `--wb-*` и базовые print-�
 ### Добавить инициативу
 
 1. Добавить сущность в `src/content/initiatives.ts`.
-2. Заполнить: `id`, направление, `primaryMetric`, **существующий** `primaryMetricId`, вторичные метрики, квартал, статус, evidence, **существующий** `sourceId` и порог допуска.
-3. Не обещать независимый финансовый эффект, если инициатива пересекается с другими через Fill Rate, Retention или CM.
+2. Заполнить: `id`, направление, `primaryMetric`, **существующий** `primaryMetricId`, вторичные метрики, квартал, статус, evidence, **существующий** `sourceId`, порог, `potentialImpact`, `overlap` и все четыре шага `quarterlyPath`.
+3. Диапазон описывает сдвиг драйвера, а не финансовое обещание. Явно укажите overlap group и не суммируйте инициативы, воздействующие на один Fill Rate, Retention или CM.
 4. Карточка автоматически появится на странице направления; проверьте deep-link.
 
 ### Добавить метрику

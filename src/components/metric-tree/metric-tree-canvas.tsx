@@ -63,8 +63,8 @@ function MetricNode({ data, selected }: NodeProps<Node<MetricNodeData>>) {
       </div>
       <p className="text-sm leading-5 font-semibold text-white">{data.label}</p>
       <div className="mt-3 grid grid-cols-2 gap-2 text-[10px]">
-        <div><span className="block text-white/35">Сейчас</span><span className="font-mono text-white/80">{data.current ?? "—"}</span></div>
-        <div><span className="block text-white/35">Цель</span><span className="font-mono text-white/80">{data.target ?? "—"}</span></div>
+        <div><span className="block text-white/35">Сейчас</span><span className="font-mono text-white/80">{data.current ?? "-"}</span></div>
+        <div><span className="block text-white/35">Цель</span><span className="font-mono text-white/80">{data.target ?? "-"}</span></div>
       </div>
       <Handle type="source" position={Position.Right} className="!size-2 !border-0 !bg-white/30" />
     </div>
@@ -149,8 +149,8 @@ export function MetricTreeCanvas() {
         )}
 
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-white/8 bg-white/[0.03] p-3"><p className="text-[10px] text-white/35 uppercase">Текущий уровень</p><p className="mt-1 font-mono text-xs text-white">{selected.current ?? "—"}</p></div>
-          <div className="rounded-xl border border-white/8 bg-white/[0.03] p-3"><p className="text-[10px] text-white/35 uppercase">Целевой коридор</p><p className="mt-1 font-mono text-xs text-white">{selected.target ?? "—"}</p></div>
+          <div className="rounded-xl border border-white/8 bg-white/[0.03] p-3"><p className="text-[10px] text-white/35 uppercase">Текущий уровень</p><p className="mt-1 font-mono text-xs text-white">{selected.current ?? "-"}</p></div>
+          <div className="rounded-xl border border-white/8 bg-white/[0.03] p-3"><p className="text-[10px] text-white/35 uppercase">Целевой коридор</p><p className="mt-1 font-mono text-xs text-white">{selected.target ?? "-"}</p></div>
         </div>
 
         <div className="mt-4"><EvidenceSource sourceId={selected.sourceId} /></div>

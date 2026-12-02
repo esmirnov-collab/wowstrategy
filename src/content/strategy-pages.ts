@@ -37,7 +37,7 @@ export const directionViews = [
     label: "UGC",
     title: "UGC на платформе",
     economicsIds: ["ugc"],
-    description: "В стратегическом scope — да; в базовой финансовой модели — нет. Направление является проверяемым upside с отдельной unit-экономикой заказа.",
+    description: "В стратегическом scope - да; в базовой финансовой модели - нет. Направление является проверяемым upside с отдельной unit-экономикой заказа.",
     scaleRule: "Не включать в base P&L до прохождения ворот ликвидности, выполнения, прав, поддержки и положительного CM заказа.",
     drivers: ["Покупатели, заказы и средний чек", "time-to-fill и Completion Rate", "CM заказа после всех переменных затрат"],
     evidence: "Пилот" as Evidence,
@@ -46,16 +46,16 @@ export const directionViews = [
 ];
 
 export const platformScope = {
-  included: ["Прямой self-service размещений", "Агентская платформа", "UGC на платформе — только после пилотных ворот", "Общие слои: каталог, Supply, данные, trust layer и платёжные механики"],
+  included: ["Прямой self-service размещений", "Агентская платформа", "UGC на платформе - только после пилотных ворот", "Общие слои: каталог, Supply, данные, trust layer и платёжные механики"],
   excluded: ["Full Service", "Managed UGC", "Рост managed-направлений", "GMV, переданный из self-service в managed, как выполнение цели Platform"],
 };
 
 export const directFacts: FactCard[] = [
-  { label: "Fill Rate по деньгам", value: "59%", detail: "Октябрь 2026. Реализация спроса ниже целевого коридора 80–85%.", evidence: "Факт", accent: "teal" },
-  { label: "Fill Rate по размещениям", value: "~58,4%", detail: "Расчёт октября 2026: (1 024 заявок − 426 отмен) / 1 024. Нужна сверка с event published в DWH.", evidence: "Расчёт", accent: "teal" },
-  { label: "Заявки / отмены", value: "1 024 / 426", detail: "Октябрь 2026; отмены — 41,6% созданных заявок.", evidence: "Факт", accent: "orange" },
-  { label: "auto-timeout", value: "221", detail: "51,9% всех отмен в октябре 2026 — крупнейшая наблюдаемая причина.", evidence: "Факт", accent: "orange" },
-  { label: "Activity Retention", value: "~44,3%", detail: "Оценка 2026; расчётный LT — 1,8 месяца.", evidence: "Факт", accent: "purple" },
+  { label: "Fill Rate по деньгам", value: "59%", detail: "Октябрь 2026. Реализация спроса ниже целевого коридора 80-85%.", evidence: "Факт", accent: "teal" },
+  { label: "Fill Rate по размещениям", value: "58,4%", detail: "Расчёт октября 2026: (1 024 заявок − 426 отмен) / 1 024. Нужна сверка с event published в DWH.", evidence: "Расчёт", accent: "teal" },
+  { label: "Заявки / отмены", value: "1 024 / 426", detail: "Октябрь 2026; отмены - 41,6% созданных заявок.", evidence: "Факт", accent: "orange" },
+  { label: "auto-timeout", value: "221", detail: "51,9% всех отмен в октябре 2026 - крупнейшая наблюдаемая причина.", evidence: "Факт", accent: "orange" },
+  { label: "Activity Retention", value: "40%", detail: "Октябрь 2026; расчётный LT - 1,67 месяца. Среднегодовая оценка 2026 - 44,3%.", evidence: "Факт", accent: "purple" },
 ];
 
 export { currentFunnel as activationFunnel };
@@ -73,11 +73,11 @@ export const cancellationReasons = [
 
 export const directDiagnosticNarrative = {
   activation: {
-    title: "Депозит — не признанный GMV",
+    title: "Депозит - не признанный GMV",
     description: "Из 97 пополнивших 25 не получили GMV в окне наблюдения. Это отдельная продуктовая потеря, а не успех воронки.",
   },
   execution: {
-    title: "Supply — главная наблюдаемая причина отмен",
+    title: "Supply - главная наблюдаемая причина отмен",
     description: "auto-timeout и отказ блогера составили 82,9% отмен. Эти причины нельзя лечить только acquisition или интерфейсом корзины.",
   },
 };
@@ -90,12 +90,12 @@ export const dataCoverageTargets = [
 
 export const directProductContours = [
   { title: "Надёжный запуск", description: "Резерв, мягкий overbooking, автозамены и правила реакции превращают уже созданный спрос в опубликованный GMV.", metric: "Fill Rate и auto-timeout", tone: "teal" },
-  { title: "Управляемый медиаплан", description: "Пресеты, похожие кандидаты, карточка 2.0 и Supply-сигналы заменяют поштучный выбор без обещания продаж.", metric: "Gross Bookings ARPU и Unmet Supply Demand", tone: "purple" },
+  { title: "Управляемый медиаплан", description: "Пресеты, похожие кандидаты, карточка 2.0 и Supply-сигналы заменяют поштучный выбор без обещания продаж.", metric: "Demand ARPU и Unmet Supply Demand", tone: "purple" },
   { title: "Повторяемость кампании", description: "Отчёт, бенчмарки и запуск следующей РК связывают успешное размещение с новым бюджетом, а не только с дожигом баланса.", metric: "Activity и Cash Retention", tone: "orange" },
 ];
 
 export const agencyFacts: FactCard[] = [
-  { label: "Роль в выходном темпе", value: "~30% GMV", detail: "4,44 млн ₽ GMV/мес. из 14,91 млн ₽ целевого Platform run-rate.", evidence: "Расчёт", accent: "purple" },
+  { label: "Роль в выходном темпе", value: "29,8% GMV", detail: "4,44 млн ₽ GMV/мес. из 14,91 млн ₽ целевого Platform run-rate.", evidence: "Расчёт", accent: "purple" },
   { label: "Целевой портфель", value: "25 агентств", detail: "Рабочее допущение для выходного темпа; активность не равна количеству зарегистрированных аккаунтов.", evidence: "Допущение", accent: "purple" },
   { label: "CM% агентств", value: "15,9%", detail: "Ниже direct, поэтому рост требует отдельного контроля cost-to-serve и условий rebate.", evidence: "Допущение", accent: "orange" },
   { label: "Принцип удержания", value: "Продукт + экономика", detail: "Без account protection: WOWBlogger может работать с брендом напрямую.", evidence: "Факт", accent: "teal" },
@@ -128,7 +128,7 @@ export const supplyFacts: FactCard[] = [
   { label: "Период портфеля", value: "6 месяцев", detail: "Direct self-service + агентства; managed-направления исключены.", evidence: "Факт", accent: "teal" },
   { label: "GMV Telegram", value: "60,2%", detail: "Основная сеть по GMV платформенного портфеля за период.", evidence: "Расчёт", accent: "teal" },
   { label: "Data Coverage", value: "≥80% TG", detail: "Целевой порог полного покрытия данных для Telegram; VK/MAX ≥50%, нативы ≥20%.", evidence: "Допущение", accent: "purple" },
-  { label: "Ключевой дефект", value: "Unmet Supply Demand", detail: "Нужный канал не найден, недоступен или не вызывает доверия — бюджет теряется до корзины.", evidence: "Пилот", accent: "orange" },
+  { label: "Ключевой дефект", value: "Unmet Supply Demand", detail: "Нужный канал не найден, недоступен или не вызывает доверия - бюджет теряется до корзины.", evidence: "Пилот", accent: "orange" },
 ];
 
 export const dataMaturity = [
@@ -172,7 +172,7 @@ export const roadmap: RoadmapItem[] = [
   {
     quarter: "Q1",
     title: "Реализовать уже созданный спрос",
-    changes: ["Единые события и определения", "Надёжность Supply: SLA, статусы, реакция на молчание", "Agency Workspace — базовый контур", "Микрокоманда: цикл проблема → релиз → измерение"],
+    changes: ["Единые события и определения", "Надёжность Supply: SLA, статусы, реакция на молчание", "Agency Workspace - базовый контур", "Микрокоманда: цикл проблема → релиз → измерение"],
     shift: "Следующий квартал начинается с прозрачного исполнения и сопоставимых данных, а не со спорных отчётов.",
     metrics: ["Fill Rate по деньгам и размещениям", "auto-timeout", "0 GMV depositor", "доля метрик с contract"],
     decision: "Продолжить только решения, которые сдвигают реализацию спроса без роста ручного сервиса.",
@@ -208,7 +208,7 @@ export const roadmap: RoadmapItem[] = [
 ];
 
 export const governanceCadence = [
-  { cadence: "Еженедельно", purpose: "Исполнение и потери спроса", artifacts: ["Fill Rate в ₽ и размещениях", "отмены по причинам", "SLA и auto-timeout", "Unmet Supply Demand — первые сигналы"] },
+  { cadence: "Еженедельно", purpose: "Исполнение и потери спроса", artifacts: ["Fill Rate в ₽ и размещениях", "отмены по причинам", "SLA и auto-timeout", "Unmet Supply Demand - первые сигналы"] },
   { cadence: "Ежемесячно", purpose: "Экономика и удержание", artifacts: ["GMV / GP / CM по направлению", "Take Rate отдельно от CM%", "Activity / Cash Retention и churn", "cost-to-serve агентств"] },
   { cadence: "Ежеквартально", purpose: "Ставки и решения", artifacts: ["Metric contracts", "пилотные ворота", "вклад инициатив без двойного учёта", "решение: продолжить / скорректировать / остановить"] },
 ];

@@ -2,7 +2,7 @@
 
 Внутренний интерактивный стратегический портал WOWBlogger Platform. Это не публичный маркетинговый сайт и не BI-система: портал связывает финансовые пороги, дерево метрик, продуктовые инициативы, квартальные решения и полноэкранный режим защиты.
 
-**Статус MVP:** содержательные разделы, интерактивные фильтры, deep-link между инициативой и метрикой, портфель сетей, evidence registry, Zod-проверка контента и режим `/present` реализованы. Текущий source of truth экономики — контрактная вкладка `portal_economics` в Google Sheets; портал использует проверенный snapshot, а live-витрина Metabase остаётся следующим этапом. PDF/PPTX-экспорт также остаётся следующим этапом.
+**Статус MVP:** содержательные разделы, интерактивные фильтры, deep-link между инициативой и метрикой, портфель сетей, evidence registry, Zod-проверка контента и режим `/present` реализованы. Текущий source of truth экономики - контрактная вкладка `portal_economics` в Google Sheets; портал использует проверенный snapshot, а live-витрина Metabase остаётся следующим этапом. PDF/PPTX-экспорт также остаётся следующим этапом.
 
 ## Быстрый старт локально
 
@@ -10,7 +10,7 @@
 
 - Node.js `20.20+` (проверено на `20.20.2`);
 - npm `10+`;
-- Git — рекомендуется для сохранения собственных изменений.
+- Git - рекомендуется для сохранения собственных изменений.
 
 Нет `.env`, внешней базы данных и обязательных API-ключей: MVP полностью запускается из репозитория.
 
@@ -73,7 +73,7 @@ npm run start
 | `/supply` | Интерактивный портфель сетей, Supply, Data Coverage |
 | `/data` | Data contracts и объяснимый интеллектуальный слой |
 | `/commercial-models` | CPP / CPV / CPA / RevShare, Take Rate, reinvestment |
-| `/roadmap` | Квартальные metric contracts Q1–Q4 и единый фильтр инициатив |
+| `/roadmap` | Квартальные metric contracts Q1-Q4 и единый фильтр инициатив |
 | `/governance` | Ритмы управления и решения фаундера |
 | `/appendix` | Граница P&L, определения и evidence levels |
 | `/present` | 12-экранный режим защиты; `←`/`→`, `M` маршрут, `N` заметки, `F`, `Esc`, `?slide=N` |
@@ -106,18 +106,18 @@ npm run test:qa
 
 ## Документация и handoff
 
-- [`docs/01_PRD.md`](docs/01_PRD.md) — назначение и границы MVP;
-- [`docs/02_INFORMATION_ARCHITECTURE.md`](docs/02_INFORMATION_ARCHITECTURE.md) — актуальная карта экранов и переходов;
-- [`docs/03_STRATEGY_AND_METRICS.md`](docs/03_STRATEGY_AND_METRICS.md) — финансовая и продуктовая логика;
-- [`docs/04_DATA_CONTRACTS.md`](docs/04_DATA_CONTRACTS.md) — определения показателей;
-- [`docs/05_TECHNICAL_ARCHITECTURE.md`](docs/05_TECHNICAL_ARCHITECTURE.md) — фактическая архитектура;
-- [`docs/06_UX_VISUAL_SPEC.md`](docs/06_UX_VISUAL_SPEC.md) — визуальная система;
-- [`docs/07_ACCEPTANCE_CRITERIA.md`](docs/07_ACCEPTANCE_CRITERIA.md) — статус критериев MVP;
-- [`docs/08_AGENT_HANDOFF.md`](docs/08_AGENT_HANDOFF.md) — инструкция для ИИ-агента;
-- [`docs/09_LOCAL_RUNBOOK.md`](docs/09_LOCAL_RUNBOOK.md) — локальный запуск и диагностика;
-- [`docs/10_BROWSER_PRINT_QA.md`](docs/10_BROWSER_PRINT_QA.md) — покрытие и результат browser/print QA;
-- [`docs/11_PRESENTATION_SPEAKER_GUIDE.md`](docs/11_PRESENTATION_SPEAKER_GUIDE.md) — сценарий защиты: экран за экраном, вопросы фаундеру и ответы на сложные вопросы;
-- [`docs/12_PRESENTATION_NARRATIVE_AUDIT.md`](docs/12_PRESENTATION_NARRATIVE_AUDIT.md) — аудит связности цели, обоснования, пути и белых пятен доверия; отражает применённые усиления.
+- [`docs/01_PRD.md`](docs/01_PRD.md) - назначение и границы MVP;
+- [`docs/02_INFORMATION_ARCHITECTURE.md`](docs/02_INFORMATION_ARCHITECTURE.md) - актуальная карта экранов и переходов;
+- [`docs/03_STRATEGY_AND_METRICS.md`](docs/03_STRATEGY_AND_METRICS.md) - финансовая и продуктовая логика;
+- [`docs/04_DATA_CONTRACTS.md`](docs/04_DATA_CONTRACTS.md) - определения показателей;
+- [`docs/05_TECHNICAL_ARCHITECTURE.md`](docs/05_TECHNICAL_ARCHITECTURE.md) - фактическая архитектура;
+- [`docs/06_UX_VISUAL_SPEC.md`](docs/06_UX_VISUAL_SPEC.md) - визуальная система;
+- [`docs/07_ACCEPTANCE_CRITERIA.md`](docs/07_ACCEPTANCE_CRITERIA.md) - статус критериев MVP;
+- [`docs/08_AGENT_HANDOFF.md`](docs/08_AGENT_HANDOFF.md) - инструкция для ИИ-агента;
+- [`docs/09_LOCAL_RUNBOOK.md`](docs/09_LOCAL_RUNBOOK.md) - локальный запуск и диагностика;
+- [`docs/10_BROWSER_PRINT_QA.md`](docs/10_BROWSER_PRINT_QA.md) - покрытие и результат browser/print QA;
+- [`docs/11_PRESENTATION_SPEAKER_GUIDE.md`](docs/11_PRESENTATION_SPEAKER_GUIDE.md) - сценарий защиты: экран за экраном, вопросы фаундеру и ответы на сложные вопросы;
+- [`docs/12_PRESENTATION_NARRATIVE_AUDIT.md`](docs/12_PRESENTATION_NARRATIVE_AUDIT.md) - аудит связности цели, обоснования, пути и белых пятен доверия; отражает применённые усиления.
 
 Перед работой ИИ-агента откройте также [`AGENTS.md`](AGENTS.md). Он содержит обязательные стратегические ограничения и безопасный порядок внесения изменений.
 

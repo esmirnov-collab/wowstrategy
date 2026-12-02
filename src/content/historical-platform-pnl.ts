@@ -13,7 +13,7 @@ export const historicalPlatformPnl = [
 ] as const;
 
 export const historicalPlatformPnlJulSep = {
-  period: "Июль–сентябрь 2026",
+  period: "Июль-сентябрь 2026",
   gmv: "1,768 млн ₽ / мес.",
   cm: "0,244 млн ₽ / мес.",
   cmRate: "13,8%",

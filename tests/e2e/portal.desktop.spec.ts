@@ -50,7 +50,7 @@ test("desktop: key strategy flows, filters and presentation controls", async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1441);
 
   await page.goto("/present?slide=2");
-  await expect(page.getByRole("heading", { name: /Основная задача — перевести разовую кампанию/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Основная задача - перевести разовую кампанию/i })).toBeVisible();
   await expect(page.getByText("Расчётный LT", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Заметки" }).click();
   await expect(page.getByText("Заметки спикера", { exact: true })).toBeVisible();

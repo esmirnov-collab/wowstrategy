@@ -14,7 +14,7 @@ export type EvidenceRecord = {
 
 /**
  * Реестр показывает происхождение ключевых чисел и управленческих предпосылок.
- * Google Sheets — временный source of truth экономики. В портале хранится
+ * Google Sheets - временный source of truth экономики. В портале хранится
  * проверенный content snapshot его contract-вкладки; при переходе на Metabase
  * источник заменяется, а стабильный ID записи сохраняется.
  */
@@ -28,13 +28,13 @@ export const evidenceRegistry: EvidenceRecord[] = [
     sourceUrl: "https://docs.google.com/spreadsheets/d/10Vq0KRlbYD_YFt9F0PcNmLWFbcTfPmk0z8aldsg27rI/edit",
     sourceRange: "portal_economics!A6:K16",
     coverage: "Текущий коридор, ТБУ-1, top-down ориентир 2027, ТБУ-2 и отдельная sensitivity включённых гипотез",
-    note: "Контракт отделяет финансовые ориентиры от run-rate моделирования. Следующий источник — согласованная витрина Metabase с теми же ID и границами scope.",
+    note: "Контракт отделяет финансовые ориентиры от run-rate моделирования. Следующий источник - согласованная витрина Metabase с теми же ID и границами scope.",
   },
   {
     id: "sheets-unit-economics",
     area: "Финансы",
     evidence: "Расчёт",
-    period: "Модель 2026–2027; снимок 19 ноября 2026",
+    period: "Модель 2026-2027; снимок 19 ноября 2026",
     source: "Google Sheets · wow_unit_economics / unit_SS",
     sourceUrl: "https://docs.google.com/spreadsheets/d/10Vq0KRlbYD_YFt9F0PcNmLWFbcTfPmk0z8aldsg27rI/edit",
     sourceRange: "unit_SS!A1:U40",
@@ -56,16 +56,16 @@ export const evidenceRegistry: EvidenceRecord[] = [
     id: "direction-economics-2026-09",
     area: "Финансы",
     evidence: "Факт",
-    period: "Июнь–сентябрь 2026, месячный факт; импорт 19 ноября 2026",
+    period: "Июнь-сентябрь 2026, месячный факт; импорт 19 ноября 2026",
     source: "CSV-выгрузки «Экономика направлений»: P&L, методика, драйверы и динамика",
     coverage: "Platform P&L: published GMV, GP, CM, прямой OPEX, Level 1 и Segment EBITDA; Services и UGC исключены из Platform scope",
-    note: "GMV признаётся после published, эквайринг включён в COGS; подтверждено владельцем источника. Jul–Sep — исторический corridor, не текущий baseline. Level 1 и Segment EBITDA не подменяют CM.",
+    note: "GMV признаётся после published, эквайринг включён в COGS; подтверждено владельцем источника. Jul-Sep - исторический corridor, не текущий baseline. Level 1 и Segment EBITDA не подменяют CM. Take Rate временно показан как единый 22,1% proxy по GP Margin сентября, а не как финально выделенная коммерческая комиссия.",
   },
   {
     id: "finance-current-2026",
     area: "Финансы",
     evidence: "Факт",
-    period: "Октябрь–ноябрь 2026",
+    period: "Октябрь-ноябрь 2026",
     source: "Внутренний финансовый срез Platform",
     coverage: "Текущий рабочий коридор GMV и CM",
     note: "Исторический ID сохранён для совместимости. Текущий переносимый контракт зафиксирован в sheets-portal-economics; депозит не равен GMV.",

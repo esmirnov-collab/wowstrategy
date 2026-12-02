@@ -21,7 +21,7 @@
 segment = new_direct | repeat_direct | agency | ugc_platform
 network = telegram | vk | max | youtube | tiktok | zen | ok
 format = seeding | native | ugc | other
-status = draft | gross_booking | reserved | accepted | published | cancelled
+status = draft | requested | reserved | accepted | published | cancelled
 cancellation_reason = auto_timeout | blogger_reject | admin | customer | other
 ```
 
@@ -29,8 +29,8 @@ cancellation_reason = auto_timeout | blogger_reject | admin | customer | other
 
 | Метрика | Формула / признание | Роль и граница |
 |---|---|---|
-| Gross Bookings | Созданные заявки и корзины до отмен и публикации | Спрос до исполнения; не депозит, не GMV и не выручка |
-| GMV | Σ `published` размещений в Platform scope | Признанный оборот; депозит и accepted-статус недостаточны |
+| Gross Bookings | Σ пополнений баланса (`top-ups`) за период | Денежный спрос до исполнения; не GMV и не выручка |
+| GMV | Σ `published` размещений в Platform scope | Признанный оборот; top-up и accepted-статус недостаточны |
 | Take Rate | Коммерческая комиссия Platform / GMV | Ценовой рычаг; не GP Margin, GP, CM или CM% |
 | GP | GMV − выплаты Supply − эквайринг | Валовая прибыль до партнёрских выплат, лояльности, ОРД и прочих переменных затрат; требует финансовой сверки |
 | Adjusted GP | GP ± утверждённые корректировки периода | Слой прозрачной сверки, а не порог, KPI или замена GP/CM; каталог корректировок утверждает финансовая функция |
@@ -66,8 +66,8 @@ adjustment_type
 ```text
 visit
 → registration
-→ deposit
-→ gross_booking
+→ top-up / Gross Bookings
+→ requested
 → accepted
 → published
 → next_month_gmv
@@ -75,16 +75,16 @@ visit
 
 ### Не смешивать
 
-- `deposit` — деньги на балансе;
-- `gross_booking` — планируемый спрос;
-- `published` — признанный GMV;
-- `0 GMV depositor` — пользователь с первым депозитом и отсутствием опубликованного поста в согласованное окно наблюдения.
+- `top-up` / Gross Bookings - деньги, внесённые на баланс за период;
+- `requested` - созданная заявка на размещение;
+- `published` - признанный GMV;
+- `0 GMV depositor` - пользователь с первым top-up и отсутствием опубликованного поста в согласованное окно наблюдения.
 
 ## 5. Fill Rate
 
 ```text
 Fill Rate по деньгам = GMV / Gross Bookings в ₽
-Fill Rate по размещениям = количество published / количество gross_booking заявок
+Fill Rate по размещениям = количество published / количество созданных заявок
 ```
 
 Обе метрики отображаются вместе.
@@ -107,7 +107,7 @@ Cash Retention 1m =
 ```
 
 ```text
-Churn 1m = 1 – Activity Retention 1m
+Churn 1m = 1 - Activity Retention 1m
 ```
 
 ## 7. Невосполненный спрос на Supply

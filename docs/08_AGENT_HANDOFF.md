@@ -2,7 +2,7 @@
 
 ## 1. Цель проекта
 
-`wowblogger-platform-strategy` — статический Next.js-портал для обсуждения стратегии WOWBlogger Platform. Он не подключён к production-данным и не запускает кампании. Текущий временный source of truth экономики — contract-вкладка `portal_economics` в Google Sheets; в репозитории используется проверенный snapshot без browser-доступа к таблице. Его задача — хранить одну согласованную модель финансовых порогов, метрик, инициатив и решений.
+`wowblogger-platform-strategy` - статический Next.js-портал для обсуждения стратегии WOWBlogger Platform. Он не подключён к production-данным и не запускает кампании. Текущий временный source of truth экономики - contract-вкладка `portal_economics` в Google Sheets; в репозитории используется проверенный snapshot без browser-доступа к таблице. Его задача - хранить одну согласованную модель финансовых порогов, метрик, инициатив и решений.
 
 Основной пользователь проходит `/present`, затем при споре переходит к `/economics`, `/metric-tree` или странице направления.
 
@@ -146,15 +146,15 @@ npm run test:qa
 ## 7. Правила стратегии, которые нельзя нарушать
 
 - Platform не включает Full Service и managed UGC в свои GMV/GP/CM.
-- UGC marketplace — gated upside; его `base P&L = 0` до доказательства unit-экономики.
+- UGC marketplace - gated upside; его `base P&L = 0` до доказательства unit-экономики.
 - Direct и agency показываются раздельно; agency имеет отдельный CM и cost-to-serve.
 - Take Rate ≠ GP Margin ≠ CM%.
-- GMV признаётся при публикации; депозит, Gross Bookings и GMV не смешиваются.
-- Retention — два показателя: Activity и Cash; churn раскрывается причинами.
-- Невосполненный спрос на Supply — отрицательный фактор Demand ARPU.
+- Gross Bookings = top-ups; GMV признаётся при публикации. Gross Bookings и GMV не смешиваются.
+- Retention - два показателя: Activity и Cash; churn раскрывается причинами.
+- Невосполненный спрос на Supply - отрицательный фактор Demand ARPU.
 - ИИ может объяснять, рекомендовать и помогать; не должен обещать гарантию продаж, автономный запуск или black-box решение.
 
-Полный список — в корневом `AGENTS.md`.
+Полный список - в корневом `AGENTS.md`.
 
 ## 8. Следующие безопасные шаги
 
@@ -162,4 +162,4 @@ npm run test:qa
 2. Контентная модель `SlideDefinition` и print-страницы как подготовка к PDF/PPTX.
 3. Адаптер read-only для DWH после согласования data contracts.
 
-Не начинайте пункты 2–3 без отдельного решения о scope и источнике данных.
+Не начинайте пункты 2-3 без отдельного решения о scope и источнике данных.

@@ -54,7 +54,7 @@ npm run test:qa
 
 Команда сама соберёт проект и поднимет isolated server на `127.0.0.1:3100`. Она проверяет desktop flow при 1440 px, mobile overflow с профилем iPhone 13 и A4 landscape PDF для `/appendix`. Артефакты последнего запуска: `test-results/` и `playwright-report/`.
 
-Подробный coverage и последняя зафиксированная проверка — в [`10_BROWSER_PRINT_QA.md`](10_BROWSER_PRINT_QA.md).
+Подробный coverage и последняя зафиксированная проверка - в [`10_BROWSER_PRINT_QA.md`](10_BROWSER_PRINT_QA.md).
 
 ## Быстрый smoke-test
 

@@ -1,4 +1,4 @@
-# Browser / print QA — 19 ноября 2026
+# Browser / print QA - 19 ноября 2026
 
 ## Цель и границы
 
@@ -27,11 +27,11 @@ npx playwright install-deps chromium
 npm run test:qa
 ```
 
-Playwright сам создаёт свежую production-сборку и сервер на порту `3100`. Артефакты последнего прогона находятся в `test-results/`, HTML-отчёт — в `playwright-report/`.
+Playwright сам создаёт свежую production-сборку и сервер на порту `3100`. Артефакты последнего прогона находятся в `test-results/`, HTML-отчёт - в `playwright-report/`.
 
 ## Что автоматизировано
 
-### Desktop — critical flows
+### Desktop - critical flows
 
 `tests/e2e/portal.desktop.spec.ts` проверяет:
 
@@ -43,7 +43,7 @@ Playwright сам создаёт свежую production-сборку и сер�
 6. отсутствие document-level горизонтального overflow на `/`, `/economics`, `/roadmap`, `/metric-tree` и `/present` при 1440 px;
 7. отсутствие `console.error` и `pageerror` по указанному критическому пути.
 
-### Mobile — critical layout
+### Mobile - critical layout
 
 `tests/e2e/portal.mobile.spec.ts` проверяет `/`, `/economics`, `/roadmap` и `/present?slide=5` на отсутствие горизонтального overflow при ширине iPhone 13. На экране защиты отдельно проверяется доступность notes через touch-friendly кнопку «Заметки».
 
@@ -74,5 +74,5 @@ npm run test:qa
 ## Ограничения и следующий ручной уровень
 
 - Набор тестирует Chromium. При подготовке внешнего релиза отдельно проверить Safari и Firefox, а также реальные устройства.
-- PDF сейчас — QA-артефакт браузерной печати, а не поддерживаемый отдельный export route.
+- PDF сейчас - QA-артефакт браузерной печати, а не поддерживаемый отдельный export route.
 - При существенном изменении таблиц `/appendix`, компонентов `/present`, breakpoint-ов или React Flow нужно снова выполнить `npm run test:qa` и визуально посмотреть обновлённые screenshots/PDF.

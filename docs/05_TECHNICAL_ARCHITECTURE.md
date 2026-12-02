@@ -1,4 +1,4 @@
-# Техническая архитектура MVP — актуальное состояние
+# Техническая архитектура MVP - актуальное состояние
 
 ## 1. Стек
 
@@ -7,10 +7,10 @@ Next.js 16 (App Router, TypeScript)
 React 19
 Tailwind CSS 4
 shadcn/ui + Base UI
-React Flow (@xyflow/react) — дерево метрик
-Recharts — пороги GMV
-Lucide — иконки
-ESLint — статическая проверка
+React Flow (@xyflow/react) - дерево метрик
+Recharts - пороги GMV
+Lucide - иконки
+ESLint - статическая проверка
 ```
 
 Node.js: `20.20+`; точная воспроизводимость обеспечивается `package-lock.json` и `npm ci`.
@@ -38,7 +38,7 @@ src/
     supply/page.tsx                   Портфель сетей
     data/page.tsx                     Data foundation
     commercial-models/page.tsx        Модели оплаты
-    roadmap/page.tsx                  Q1–Q4
+    roadmap/page.tsx                  Q1-Q4
     governance/page.tsx               Ритмы управления
     appendix/page.tsx                 Определения
     present/page.tsx                  Режим защиты
@@ -163,4 +163,4 @@ npm run dev
 - строить таблицы и графики из тех же источников, что интерфейс;
 - не копировать числа в отдельный набор слайдов.
 
-Эти пункты — дизайн следующего этапа, а не реализованные функции.
+Эти пункты - дизайн следующего этапа, а не реализованные функции.

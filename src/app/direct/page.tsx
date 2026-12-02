@@ -15,7 +15,7 @@ export default function DirectPage() {
       <section>
         <div className="wb-eyebrow"><Gauge className="size-3.5" /> Прямой self-service</div>
         <h1 className="wb-page-title mt-3 max-w-5xl">Сначала превратить уже созданный спрос в опубликованный GMV и успешный первый пост.</h1>
-        <p className="mt-5 max-w-3xl text-base leading-7 text-[var(--wb-muted)]">Рост не должен строиться на переводе неуспешного self-service в managed. Первая задача Platform — убрать потери между намерением клиента, депозитом, заявкой и публикацией.</p>
+        <p className="mt-5 max-w-3xl text-base leading-7 text-[var(--wb-muted)]">Рост не должен строиться на переводе неуспешного self-service в managed. Первая задача Platform - убрать потери между намерением клиента, депозитом, заявкой и публикацией.</p>
       </section>
 
       <FactGrid facts={directFacts} dense />
@@ -33,7 +33,7 @@ export default function DirectPage() {
         </div>
       </section>
 
-      <div className="flex items-start gap-3 rounded-xl border border-[var(--wb-purple)]/20 bg-[var(--wb-purple)]/8 p-4 text-sm leading-6 text-[var(--wb-muted)]"><Info className="mt-0.5 size-4 shrink-0 text-[var(--wb-purple)]" /><p><span className="font-medium text-white">Retention требует двух срезов.</span> Activity Retention показывает повторный GMV; Cash Retention — новый депозит. Churn раскрывается причинами, а частота РК на клиента остаётся результатом, который нужно исследовать, а не разлагать на неподтверждённые множители.</p></div>
+      <div className="flex items-start gap-3 rounded-xl border border-[var(--wb-purple)]/20 bg-[var(--wb-purple)]/8 p-4 text-sm leading-6 text-[var(--wb-muted)]"><Info className="mt-0.5 size-4 shrink-0 text-[var(--wb-purple)]" /><p><span className="font-medium text-white">Retention требует двух срезов.</span> Activity Retention показывает повторный GMV; Cash Retention - новый депозит. Churn раскрывается причинами, а частота РК на клиента остаётся результатом, который нужно исследовать, а не разлагать на неподтверждённые множители.</p></div>
 
       <InitiativeExplorer initiatives={directInitiatives} title="Прямой self-service: инициативы без подмены продукта ручным сервисом" />
     </div>

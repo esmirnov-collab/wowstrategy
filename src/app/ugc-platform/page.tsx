@@ -13,7 +13,7 @@ export default function UgcPlatformPage() {
     <div className="wb-page-shell space-y-10 pb-14">
       <section>
         <div className="wb-eyebrow"><Layers3 className="size-3.5" /> UGC на платформе</div>
-        <h1 className="wb-page-title mt-3 max-w-5xl">UGC — обязательный проверяемый upside, но не базовый источник GMV до подтверждения экономики заказа.</h1>
+        <h1 className="wb-page-title mt-3 max-w-5xl">UGC - обязательный проверяемый upside, но не базовый источник GMV до подтверждения экономики заказа.</h1>
         <p className="mt-5 max-w-3xl text-base leading-7 text-[var(--wb-muted)]">Пилот относится к marketplace-модели: покупатель находит исполнителя, оформляет бриф, фиксирует права, принимает результат и оценивает качество в продукте. Managed UGC остаётся за рамками Platform strategy.</p>
       </section>
 

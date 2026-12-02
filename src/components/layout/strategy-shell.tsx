@@ -85,7 +85,7 @@ export function StrategyShell({ children }: { children: React.ReactNode }) {
               <TooltipTrigger render={<Button variant="ghost" size="icon" className="hidden text-[var(--wb-muted)] md:inline-flex" />}>
                 <Search className="size-4" />
               </TooltipTrigger>
-              <TooltipContent>Поиск метрик — следующий этап</TooltipContent>
+              <TooltipContent>Поиск метрик - следующий этап</TooltipContent>
             </Tooltip>
             <Button variant="outline" className="hidden border-white/10 bg-white/5 text-white hover:bg-white/10 hover:text-white sm:inline-flex" asChild>
               <Link href="/present"><Presentation className="size-4" />Режим защиты</Link>

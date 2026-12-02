@@ -128,7 +128,7 @@ export function PresentationDeck() {
         <section className="flex flex-1 flex-col justify-center py-8 lg:py-11" aria-live="polite">
           <div className="max-w-6xl">
             <p className={cn("text-xs font-semibold tracking-[0.16em] uppercase", accentTextClasses[slide.accent])}>{slide.kicker}</p>
-            <h1 className="mt-4 max-w-6xl text-3xl font-semibold tracking-[-0.055em] text-white sm:text-4xl lg:text-5xl lg:leading-[1.03]">{slide.title}</h1>
+            <h1 className="mt-4 max-w-6xl text-[28px] font-semibold tracking-[-0.055em] text-white sm:text-[34px] lg:text-[46px] lg:leading-[1.03]">{slide.title}</h1>
             <p className="mt-4 max-w-4xl text-base leading-7 text-[var(--wb-muted)] lg:text-lg lg:leading-8">{slide.statement}</p>
           </div>
 
@@ -140,7 +140,7 @@ export function PresentationDeck() {
         </section>
 
         <footer className="flex flex-col gap-4 border-t border-white/8 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[var(--wb-muted)]">← / → — навигация · M — маршрут · N — заметки · F — полный экран · Esc — закрыть</p>
+          <p className="text-xs text-[var(--wb-muted)]">← / → - навигация · M - маршрут · N - заметки · F - полный экран · Esc - закрыть</p>
           <div className="flex gap-2">
             <Button variant="outline" className="border-white/10 bg-white/5 text-white hover:bg-white/10 hover:text-white" onClick={() => setSlideIndex((current) => Math.max(current - 1, 0))} disabled={isFirst}><ArrowLeft className="size-4" />Назад</Button>
             <Button className={accentClasses[slide.accent]} onClick={() => setSlideIndex((current) => Math.min(current + 1, presentationSlides.length - 1))} disabled={isLast}>Далее<ArrowRight className="size-4" /></Button>
@@ -233,12 +233,12 @@ function LeverCard({ icon: Icon, title, detail }: { icon: typeof Gauge; title: s
 
 function InitiativesVisual() {
   const rows = [
-    ["Исполнение", "Fill Rate", "+0–10 п.п.", "Статусы → замены → устойчивость"],
-    ["Надёжность Supply", "auto-timeout", "−4–9 п.п.", "SLA → замены → нормы"],
-    ["Повторяемая кампания", "Activity Retention", "+0–8 п.п.", "Когорты → отчёт → LT"],
-    ["Agency Workspace", "РК на агентство", "+0–1 РК/мес.", "Роли → повтор → портфель"],
-    ["Data Coverage", "Coverage Telegram", "+20–32 п.п.", "Модель → карточка → валидация"],
-    ["Пилоты", "Reinvestment / UGC", "0–5% / 0 в base", "Правила → пилот → решение"],
+    ["Исполнение", "Fill Rate", "+0-10 п.п.", "Статусы → замены → устойчивость"],
+    ["Надёжность Supply", "auto-timeout", "−4-9 п.п.", "SLA → замены → нормы"],
+    ["Повторяемая кампания", "Activity Retention", "+0-8 п.п.", "Когорты → отчёт → LT"],
+    ["Agency Workspace", "РК на агентство", "+0-1 РК/мес.", "Роли → повтор → портфель"],
+    ["Data Coverage", "Coverage Telegram", "+20-32 п.п.", "Модель → карточка → валидация"],
+    ["Пилоты", "Reinvestment / UGC", "0-5% / 0 в base", "Правила → пилот → решение"],
   ];
   return <VisualShell><div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left"><thead className="text-[10px] font-semibold tracking-[0.12em] text-[var(--wb-muted)] uppercase"><tr><th className="pb-3 pr-3">Пакет</th><th className="pb-3 pr-3">Драйвер</th><th className="pb-3 pr-3">Диапазон</th><th className="pb-3">Квартальный путь</th></tr></thead><tbody>{rows.map((row) => <tr key={row[0]} className="border-t border-white/7"><td className="py-3 pr-3 text-sm font-medium text-white">{row[0]}</td><td className="py-3 pr-3 text-sm text-white/80">{row[1]}</td><td className="py-3 pr-3 text-sm text-[var(--wb-teal)]">{row[2]}</td><td className="py-3 text-sm text-[var(--wb-muted)]">{row[3]}</td></tr>)}</tbody></table></div><p className="mt-3 flex items-start gap-2 rounded-lg border border-[var(--wb-orange)]/20 bg-[var(--wb-orange)]/6 p-3 text-xs leading-5 text-[var(--wb-muted)]"><CircleDollarSign className="mt-0.5 size-4 shrink-0 text-[var(--wb-orange)]" />Диапазоны относятся к драйверам. Их нельзя складывать в обещание GMV или CM при пересечении инициатив.</p></VisualShell>;
 }

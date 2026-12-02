@@ -102,6 +102,10 @@ if (financialContracts) {
   if (adjustedGp?.status !== "Требует утверждения финансов") {
     errors.push("financialMetricContracts.adjusted-gp: до согласования каталога корректировок должен иметь статус «Требует утверждения финансов».");
   }
+  const grossBookings = financialContracts.find((item) => item.id === "gross-bookings");
+  if (!grossBookings || !grossBookings.definition.includes("top-ups") || !grossBookings.formula.includes("top-ups")) {
+    errors.push("financialMetricContracts.gross-bookings: Gross Bookings должен быть определён как сумма top-ups за период.");
+  }
   const gmv = financialContracts.find((item) => item.id === "gmv");
   if (!gmv) {
     errors.push("financialMetricContracts: обязательный слой «gmv» отсутствует.");

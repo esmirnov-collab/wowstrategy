@@ -9,7 +9,7 @@ test("desktop: key strategy flows, filters and presentation controls", async ({ 
   page.on("pageerror", (error) => browserErrors.push(error.message));
 
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /От реализации существующего спроса/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Платформа полного цикла работы с influence-маркетингом/i })).toBeVisible();
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(10, 18, 32)");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1441);
 

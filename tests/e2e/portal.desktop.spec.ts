@@ -15,6 +15,7 @@ test("desktop: key strategy flows, filters and presentation controls", async ({ 
 
   await page.goto("/economics");
   await expect(page.getByRole("heading", { name: /Экономика идёт сверху вниз/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Platform: published GMV, CM и нагрузка направления" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Слои считаются и управляются раздельно" })).toBeVisible();
   await expect(page.getByText("Adjusted GP", { exact: true })).toBeVisible();
   await expect(page.getByText("Требует утверждения финансов", { exact: true })).toHaveCount(2);

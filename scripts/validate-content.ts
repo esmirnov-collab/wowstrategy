@@ -13,6 +13,7 @@ import { navigation } from "../src/content/navigation";
 import { presentationSlides } from "../src/content/presentation";
 import { presentationNotes } from "../src/content/presentation-notes";
 import { directionViews } from "../src/content/strategy-pages";
+import { historicalPlatformPnl, historicalPlatformPnlSourceId } from "../src/content/historical-platform-pnl";
 import {
   directionEconomicsSchema,
   evidenceRecordSchema,
@@ -199,6 +200,10 @@ if (nav) {
 }
 
 const sourceIds = new Set(registry?.map((item) => item.id) ?? []);
+if (!sourceIds.has(historicalPlatformPnlSourceId)) errors.push(`historicalPlatformPnl: sourceId «${historicalPlatformPnlSourceId}» не найден в evidenceRegistry.`);
+if (historicalPlatformPnl.length !== 4 || historicalPlatformPnl.map((item) => item.month).join(",") !== "Июнь,Июль,Август,Сентябрь") {
+  errors.push("historicalPlatformPnl: ожидается полный исторический ряд Platform за июнь–сентябрь 2026.");
+}
 if (thresholds) verifySourceReferences("financialThresholds", thresholds, sourceIds);
 if (financialContracts) verifySourceReferences("financialMetricContracts", financialContracts, sourceIds);
 if (economics) verifySourceReferences("directionEconomics", economics, sourceIds);

@@ -1,4 +1,4 @@
-import { CircleDollarSign, Database, ExternalLink, FlaskConical, Scale } from "lucide-react";
+import { CircleDollarSign, Database, ExternalLink, FlaskConical, History, Scale } from "lucide-react";
 import { ThresholdChart } from "@/components/charts/threshold-chart";
 import { DirectionEconomicsExplorer } from "@/components/strategy/direction-economics-explorer";
 import { EvidenceBadge } from "@/components/strategy/evidence-badge";
@@ -6,6 +6,7 @@ import { EvidenceSource } from "@/components/strategy/evidence-source";
 import { MetricCard } from "@/components/strategy/metric-card";
 import { Card, CardContent } from "@/components/ui/card";
 import { directionEconomics, economicsDataSource, financialMetricContracts, financialThresholds, scenarioSensitivity } from "@/content/finance";
+import { historicalPlatformPnl, historicalPlatformPnlJulSep, historicalPlatformPnlSourceId } from "@/content/historical-platform-pnl";
 import { platformScope } from "@/content/strategy-pages";
 
 export default function EconomicsPage() {
@@ -34,6 +35,30 @@ export default function EconomicsPage() {
           <MetricCard key={item.id} label={item.label} value={item.gmv} detail={`CM ${item.cm} · ${item.detail}`} accent={item.tone} evidence={item.evidence} />
         ))}
       </div>
+
+      <section className="overflow-hidden rounded-2xl border border-[var(--wb-teal)]/18 bg-[var(--wb-card)]">
+        <div className="flex flex-col gap-3 border-b border-white/8 px-6 py-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="wb-eyebrow"><History className="size-3.5" /> Исторический P&L направления</div>
+            <h2 className="mt-1 text-xl font-semibold text-white">Platform: published GMV, CM и нагрузка направления</h2>
+          </div>
+          <EvidenceSource sourceId={historicalPlatformPnlSourceId} compact />
+        </div>
+        <p className="px-6 pt-4 text-sm leading-6 text-[var(--wb-muted)]">Факт за июнь–сентябрь 2026. Services и UGC исключены; GMV признаётся при published, эквайринг включён в COGS. Это исторический источник, а не текущий rolling baseline.</p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[1080px] text-left text-sm">
+            <thead className="bg-white/[0.025] text-xs uppercase tracking-wide text-[var(--wb-muted)]"><tr><th className="px-6 py-4 font-medium">Месяц</th><th className="px-4 py-4 font-medium">Published GMV</th><th className="px-4 py-4 font-medium">GP</th><th className="px-4 py-4 font-medium">CM</th><th className="px-4 py-4 font-medium">CM%</th><th className="px-4 py-4 font-medium">Прямой OPEX</th><th className="px-4 py-4 font-medium">Level 1</th><th className="px-6 py-4 font-medium">Segment EBITDA</th></tr></thead>
+            <tbody>{historicalPlatformPnl.map((item) => <tr key={item.month} className="border-t border-white/6"><td className="px-6 py-4 font-medium text-white">{item.month}</td><td className="px-4 py-4 font-mono text-white">{item.gmv}</td><td className="px-4 py-4 font-mono text-white/85">{item.gp}</td><td className="px-4 py-4 font-mono text-[var(--wb-teal)]">{item.cm}</td><td className="px-4 py-4 font-mono text-[var(--wb-teal)]">{item.cmRate}</td><td className="px-4 py-4 font-mono text-white/75">{item.directOpex}</td><td className="px-4 py-4 font-mono text-[var(--wb-orange)]">{item.levelOne}</td><td className="px-6 py-4 font-mono text-white/75">{item.segmentEbitda}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <div className="grid gap-3 border-t border-white/8 px-6 py-5 md:grid-cols-2 xl:grid-cols-5">
+          <p className="text-xs leading-5 text-[var(--wb-muted)]"><span className="block font-medium text-white">{historicalPlatformPnlJulSep.period}</span>Исторический corridor из доступных последних трёх месяцев.</p>
+          <p className="text-xs leading-5 text-[var(--wb-muted)]"><span className="block font-mono font-medium text-white">{historicalPlatformPnlJulSep.gmv}</span>Средний GMV.</p>
+          <p className="text-xs leading-5 text-[var(--wb-muted)]"><span className="block font-mono font-medium text-[var(--wb-teal)]">{historicalPlatformPnlJulSep.cm} · {historicalPlatformPnlJulSep.cmRate}</span>Средний CM и взвешенный CM%.</p>
+          <p className="text-xs leading-5 text-[var(--wb-muted)]"><span className="block font-mono font-medium text-[var(--wb-orange)]">{historicalPlatformPnlJulSep.levelOne}</span>Прямой результат.</p>
+          <p className="text-xs leading-5 text-[var(--wb-muted)]"><span className="block font-mono font-medium text-white">{historicalPlatformPnlJulSep.segmentEbitda}</span>Полная нагрузка направления.</p>
+        </div>
+      </section>
 
       <section className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
         <Card className="border-white/8 bg-[var(--wb-card)]">

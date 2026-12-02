@@ -53,6 +53,15 @@ export const evidenceRegistry: EvidenceRecord[] = [
     note: "Недельный срез не подменяет месячный финансовый факт. Для GMV нужен статус published и единый период/сегмент.",
   },
   {
+    id: "direction-economics-2026-09",
+    area: "Финансы",
+    evidence: "Факт",
+    period: "Июнь–сентябрь 2026, месячный факт; импорт 19 ноября 2026",
+    source: "CSV-выгрузки «Экономика направлений»: P&L, методика, драйверы и динамика",
+    coverage: "Platform P&L: published GMV, GP, CM, прямой OPEX, Level 1 и Segment EBITDA; Services и UGC исключены из Platform scope",
+    note: "GMV признаётся после published, эквайринг включён в COGS; подтверждено владельцем источника. Jul–Sep — исторический corridor, не текущий baseline. Level 1 и Segment EBITDA не подменяют CM.",
+  },
+  {
     id: "finance-current-2026",
     area: "Финансы",
     evidence: "Факт",

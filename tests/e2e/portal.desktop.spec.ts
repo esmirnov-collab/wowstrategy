@@ -48,17 +48,18 @@ test("desktop: key strategy flows, filters and presentation controls", async ({ 
   await expect(page.getByText("GMV − выплаты Supply − эквайринг", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1441);
 
-  await page.goto("/present?slide=5");
-  await expect(page.getByRole("heading", { name: /Главная ближайшая ставка/i })).toBeVisible();
+  await page.goto("/present?slide=2");
+  await expect(page.getByRole("heading", { name: /Основная задача — перевести разовую кампанию/i })).toBeVisible();
+  await expect(page.getByText("Расчётный LT", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Заметки" }).click();
   await expect(page.getByText("Заметки спикера", { exact: true })).toBeVisible();
-  await expect(page.getByText("Вопрос фаундеру", { exact: true })).toBeVisible();
-  await expect(page.getByText("Источники и предпосылки", { exact: true })).toBeVisible();
+  await expect(page.getByText("Вопрос для решения", { exact: true })).toBeVisible();
+  await expect(page.getByText("Источники и ограничения", { exact: true })).toBeVisible();
   await page.keyboard.press("m");
   await expect(page.getByText("Маршрут защиты", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: /UGC на платформе/i }).last().click();
-  await expect(page).toHaveURL(/slide=7/);
-  await expect(page.getByRole("heading", { name: /UGC — пилот/i })).toBeVisible();
+  await page.getByRole("button", { name: /Инициативы и квартальные пути/i }).last().click();
+  await expect(page).toHaveURL(/slide=8/);
+  await expect(page.getByRole("heading", { name: /Каждая инициатива имеет драйвер/i })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1441);
   expect(browserErrors).toEqual([]);
 

@@ -116,6 +116,15 @@ export const evidenceRegistry: EvidenceRecord[] = [
     note: "Рост допустим только при контроле cost-to-serve и повторяемом workflow.",
   },
   {
+    id: "supply-inbound-2026",
+    area: "Supply",
+    evidence: "Факт",
+    period: "Текущий ежемесячный ориентир; период уточняется перед защитой",
+    source: "Управленческая оценка команды Platform",
+    coverage: "Около 950 входящих блогеров/каналов в месяц; около 700 проходят в каталог",
+    note: "Ориентировочная конверсия входящий кандидат → карточка каталога составляет около 73,7%. Это верхняя часть Supply-воронки, а не active Supply, CAC или финансовый эффект.",
+  },
+  {
     id: "portfolio-6m-2026",
     area: "Supply",
     evidence: "Факт",

@@ -30,10 +30,10 @@ export const navigation = [
 ];
 
 export const strategyMeta = {
-  version: "v0.1 · рабочая версия",
+  version: "v0.2 · защита V2",
   date: "19 ноября 2026",
   title: "WOWBlogger Platform 2027",
-  subtitle: "Продуктовая стратегия, unit-экономика и финансовые пороги",
+  subtitle: "Platform-first стратегия, unit-экономика и финансовые пороги",
   aiLabel: "Данные → правила → модели → помощник",
   icon: BrainCircuit,
 };

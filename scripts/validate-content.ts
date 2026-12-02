@@ -81,6 +81,13 @@ if (thresholds) {
   for (const item of thresholds) {
     if (item.cmValue > item.gmvValue) errors.push(`financialThresholds.${item.id}: CM не может превышать GMV.`);
   }
+  const target = thresholds.find((item) => item.id === "target");
+  if (!target) {
+    errors.push("financialThresholds: отсутствует top-down ориентир 2027.");
+  } else {
+    if (target.evidence !== "Допущение") errors.push("financialThresholds.target: top-down ориентир должен оставаться допущением до сверки с run-rate и unit-экономикой.");
+    if (!target.detail.includes("не сумма инициатив")) errors.push("financialThresholds.target: нельзя представлять top-down ориентир как сумму инициатив.");
+  }
 }
 
 if (financialContracts) {
@@ -94,9 +101,28 @@ if (financialContracts) {
   if (adjustedGp?.status !== "Требует утверждения финансов") {
     errors.push("financialMetricContracts.adjusted-gp: до согласования каталога корректировок должен иметь статус «Требует утверждения финансов».");
   }
+  const gmv = financialContracts.find((item) => item.id === "gmv");
+  if (!gmv) {
+    errors.push("financialMetricContracts: обязательный слой «gmv» отсутствует.");
+  } else {
+    if (!gmv.formula.includes("direct") || !gmv.formula.includes("агентства")) {
+      errors.push("financialMetricContracts.gmv: base scope должен явно включать direct и агентства.");
+    }
+    if (/managed/i.test(gmv.formula) || !/managed/i.test(gmv.notSubstituteFor)) {
+      errors.push("financialMetricContracts.gmv: managed-направления не должны входить в GMV Platform и должны быть явно исключены.");
+    }
+  }
 }
 
-if (economics) unique("directionEconomics.id", economics.map((item) => item.id));
+if (economics) {
+  unique("directionEconomics.id", economics.map((item) => item.id));
+  const ugc = economics.find((item) => item.id === "ugc");
+  if (!ugc) {
+    errors.push("directionEconomics: отсутствует отдельный UGC pilot scope.");
+  } else if (ugc.gmv !== "Не входит в base" || ugc.evidence !== "Пилот") {
+    errors.push("directionEconomics.ugc: до доказательства unit-экономики UGC должен иметь pilot-статус и нулевой вклад в base plan.");
+  }
+}
 if (funnel) unique("currentFunnel.name", funnel.map((item) => item.name));
 if (networks) {
   unique("networkPortfolio.network", networks.map((item) => item.network));
@@ -144,6 +170,28 @@ if (slides && notes) {
   const noteSlideIds = new Set(notes.map((item) => item.slideId));
   for (const slideId of slideIds) if (!noteSlideIds.has(slideId)) errors.push(`presentationNotes: для экрана «${slideId}» нет заметки спикера.`);
   for (const note of notes) if (!slideIds.has(note.slideId)) errors.push(`presentationNotes: slideId «${note.slideId}» не найден в presentationSlides.`);
+
+  const requiredSlideOrder = ["choice", "transition", "platform", "segments", "economics-architecture", "readiness", "drivers", "initiatives", "decisions"];
+  if (slides.length !== requiredSlideOrder.length || slides.some((slide, index) => slide.id !== requiredSlideOrder[index])) {
+    errors.push("presentationSlides: основная защита должна сохранять согласованный порядок из 9 экранов.");
+  }
+
+  const transition = slides.find((slide) => slide.id === "transition");
+  if (!transition || !transition.statement.includes("Fill Rate") || !transition.statement.includes("LT") || !transition.statement.includes("Demand")) {
+    errors.push("presentationSlides.transition: порядок работы должен оставаться Fill Rate → возвращаемость/LT → широкий Demand.");
+  }
+  const economicsArchitecture = slides.find((slide) => slide.id === "economics-architecture");
+  if (!economicsArchitecture || !economicsArchitecture.title.includes("не от суммы инициатив") || !economicsArchitecture.statement.includes("UGC в base plan равен нулю")) {
+    errors.push("presentationSlides.economics-architecture: top-down логика и нулевой UGC в base plan должны быть явно зафиксированы.");
+  }
+  const readiness = slides.find((slide) => slide.id === "readiness");
+  if (!readiness || !readiness.title.includes("не по календарю") || !readiness.statement.includes("Supply/data readiness")) {
+    errors.push("presentationSlides.readiness: масштабирование Demand должно зависеть от gates готовности Platform.");
+  }
+  const initiativesSlide = slides.find((slide) => slide.id === "initiatives");
+  if (!initiativesSlide || !initiativesSlide.statement.includes("не является финансовым обещанием") || !initiativesSlide.statement.includes("не складывается")) {
+    errors.push("presentationSlides.initiatives: диапазоны инициатив нельзя представлять как суммируемый финансовый эффект.");
+  }
 }
 if (nav) {
   unique("navigation.href", nav.map((item) => item.href));

@@ -15,9 +15,15 @@ export const presentationNotes: PresentationNote[] = [
   },
   {
     slideId: "transition",
-    talkTrack: "Текущая проблема состоит из двух частей: часть созданного спроса не доходит до published-размещений, а расчётный LT остаётся меньше двух месяцев. Последовательность работы - Fill Rate, возвращаемость, затем широкий Demand.",
-    founderQuestion: "Подтверждаем ли Fill Rate и возвращаемость как два ближайших управленческих рычага?",
-    sourceIds: ["direct-oct-2026", "retention-2026"],
+    talkTrack: "Начинаем с финансового факта октября 2026: GMV 2,462 млн ₽ и CM 0,384 млн ₽ в месяц. Затем показываем годовые цели трёх сценариев: ТБУ-1 — 8,1 млн ₽, реалистичный — 14,9 млн ₽, ТБУ-2 — 29,69 млн ₽ GMV в месяц. Март — первый ориентир марта Q1, а Q2–Q4 — плановая интерполяция выходного темпа до годовой цели; это не сумма эффектов отдельных фич.",
+    founderQuestion: "Подтверждаем ли эту последовательность: факт → годовая цель → квартальный выходной темп как единый финансовый контракт?",
+    sourceIds: ["sheets-unit-economics", "sheets-portal-economics", "direct-oct-2026", "retention-2026"],
+  },
+  {
+    slideId: "q1-step-2",
+    talkTrack: "GMV и CM — результат только трёх управляемых переменных: Fill Rate, Retention/LT и CR новых в первый депозит. Текущая база — 59%, 1,51 и 14,3%. Для реалистичной годовой цели это 80%, 3,0 и 32,1%. Таблица справа показывает изолированную замену каждого драйвера для ТБУ-1, реалистичного сценария и ТБУ-2: совместный результат не суммирует строки, потому что драйверы перемножаются.",
+    founderQuestion: "Подтверждаем ли три управляемые переменные и фиксируем ли все остальные факторы первого прохода?",
+    sourceIds: ["sheets-unit-economics", "sheets-portal-economics", "direct-oct-2026", "retention-2026"],
   },
   {
     slideId: "platform",
@@ -51,9 +57,9 @@ export const presentationNotes: PresentationNote[] = [
   },
   {
     slideId: "initiatives",
-    talkTrack: "На экране показаны укрупнённые пакеты. Их диапазоны относятся к драйверам. Инициативы с общей overlap group проверяются на одном metric contract и не суммируются в обещание GMV или CM.",
-    founderQuestion: "Подтверждаем ли quarterly gates и правило continue / adjust / stop для каждой ставки?",
-    sourceIds: ["sheets-weekly-2026", "sheets-portal-economics", "governance-model-2027", "ugc-pilot-framework"],
+    talkTrack: "В переразмеченной зрелой independent-когорте count FR составляет 75,83%. Timeout — 16,52 п.п., отказ блогера — 5,83 п.п., остальные подтверждённые отмены — 1,82 п.п. Приоритетный пакет сначала предотвращает ненадёжный выбор через 30-дневную пессимизацию, positive reliability tag и reliability index около 10% в WOW Score; затем automatic overbooking восстанавливает остаток timeout/отказов. Рабочая гипотеза: +4,06 п.п. count FR до 79,89%; это не прогноз GMV/CM и не сумма четырёх независимых feature effects.",
+    founderQuestion: "Подтверждаем ли Q1-пилот общего пакета надёжностного выбора + automatic overbooking и решение continue / adjust / stop по инкрементальному published rate?",
+    sourceIds: ["fill-rate-independent-2026", "sheets-weekly-2026", "governance-model-2027"],
   },
   {
     slideId: "decisions",

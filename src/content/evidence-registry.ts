@@ -42,6 +42,15 @@ export const evidenceRegistry: EvidenceRecord[] = [
     note: "Используется для разложения top-down ориентира на direct и агентства. Это рабочая модель, не сумма инициатив и не прогноз от backlog.",
   },
   {
+    id: "fill-rate-independent-2026",
+    area: "Supply",
+    evidence: "Факт",
+    period: "Доступная зрелая independent-когорта 2026; переразметка исходов",
+    source: "Выгрузка outcomes по independent, переданная владельцем данных",
+    coverage: "15 755 размещений; published, timeout, отказ блогера, отмены, data gap и WIP",
+    note: "Count Fill Rate зрелой наблюдаемой когорты: 75,83%. Timeout и отказ блогера — 22,35 п.п. count-FR space. Это count-метрика без GMV-веса и не заменяет финансовый Fill Rate октября.",
+  },
+  {
     id: "sheets-weekly-2026",
     area: "Direct",
     evidence: "Факт",

@@ -155,6 +155,7 @@ function SlideVisual({ slideId }: { slideId: string }) {
   switch (slideId) {
     case "choice": return <ChoiceVisual />;
     case "transition": return <TransitionVisual />;
+    case "q1-step-2": return <DriverModelVisual />;
     case "platform": return <PlatformVisual />;
     case "segments": return <SegmentsVisual />;
     case "economics-architecture": return <EconomicsVisual />;
@@ -180,12 +181,50 @@ function ChoiceVisual() {
 }
 
 function TransitionVisual() {
-  const stats = [
-    ["Fill Rate по деньгам", "59%", "Октябрь 2026", "Факт"],
-    ["Activity Retention", "40%", "Октябрь 2026", "Факт"],
-    ["Расчётный LT", "1,67 мес.", "Октябрь 2026", "Расчёт"],
+  const scenarios = [
+    ["ТБУ-1", "8,10", "1,264", "border-white/10 bg-white/[0.025]"],
+    ["Реалистичный", "14,91", "2,326", "border-[var(--wb-teal)]/30 bg-[var(--wb-teal)]/8"],
+    ["ТБУ-2", "29,69", "4,632", "border-[var(--wb-purple)]/30 bg-[var(--wb-purple)]/9"],
   ] as const;
-  return <VisualShell><div className="grid gap-3 lg:grid-cols-[1fr_0.18fr_1fr]"><StateCard title="Текущее состояние" tone="border-[var(--wb-red)]/25 bg-[var(--wb-red)]/7" items={["Потери Demand до published", "LT клиента менее 2 месяцев", "Рост может усиливать ручную нагрузку"]} /><div className="hidden items-center justify-center lg:flex"><ArrowRight className="size-7 text-[var(--wb-orange)]" /></div><StateCard title="Условия следующего этапа" tone="border-[var(--wb-teal)]/25 bg-[var(--wb-teal)]/7" items={["Надёжная первая кампания", "Повторяемый запуск без ручного спасения", "CM и cost-to-serve под контролем"]} /></div><div className="mt-4 grid gap-2 sm:grid-cols-3">{stats.map(([label, value, period, evidence]) => <div key={label} className="rounded-xl border border-white/8 bg-white/[0.025] px-3 py-3"><div className="flex items-start justify-between gap-2"><p className="text-xs text-[var(--wb-muted)]">{label}</p><EvidenceBadge evidence={evidence} /></div><p className="mt-2 text-xl font-semibold tracking-tight text-white">{value}</p><p className="mt-1 text-[11px] text-[var(--wb-muted)]">{period}</p></div>)}</div></VisualShell>;
+  const runRates = [
+    ["ТБУ-1", "3,167 / 0,494", "4,811 / 0,751", "6,456 / 1,007", "8,100 / 1,264"],
+    ["Реалистичный", "4,018 / 0,627", "7,649 / 1,193", "11,280 / 1,760", "14,911 / 2,326"],
+    ["ТБУ-2", "5,866 / 0,915", "13,807 / 2,154", "21,749 / 3,393", "29,690 / 4,632"],
+  ] as const;
+  return <VisualShell>
+    <div className="grid gap-3 xl:grid-cols-[0.86fr_2.14fr]">
+      <StateCard title="AS-IS · октябрь 2026" tone="border-[var(--wb-red)]/25 bg-[var(--wb-red)]/7" items={["GMV 2,462 млн ₽ / мес.", "CM 0,384 млн ₽ / мес.", "CM margin 15,6% фиксирована"]} />
+      <div className="grid gap-3 sm:grid-cols-3">{scenarios.map(([label, gmv, cm, tone]) => <div key={label} className={cn("rounded-xl border p-4", tone)}><p className="text-xs font-semibold text-white">{label}</p><p className="mt-4 text-2xl font-semibold tracking-tight text-white">{gmv} млн ₽</p><p className="text-[11px] text-[var(--wb-muted)]">GMV / мес. на годовой цели</p><p className="mt-3 border-t border-white/8 pt-3 text-sm font-medium text-[var(--wb-teal)]">{cm} млн ₽ CM</p></div>)}</div>
+    </div>
+    <div className="mt-4 overflow-x-auto rounded-xl border border-white/8 bg-white/[0.02] p-3">
+      <div className="mb-2 flex flex-wrap items-end justify-between gap-2"><p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-orange)] uppercase">Квартальный выходной темп</p><p className="text-[11px] text-[var(--wb-muted)]">GMV / CM, млн ₽ в месяц; Q1 — мартовский ориентир</p></div>
+      <table className="w-full min-w-[720px] text-left"><thead className="text-[10px] font-semibold tracking-[0.1em] text-[var(--wb-muted)] uppercase"><tr><th className="pb-2 pr-3">Сценарий</th><th className="pb-2 pr-3">Q1 · март</th><th className="pb-2 pr-3">Q2 · июнь</th><th className="pb-2 pr-3">Q3 · сентябрь</th><th className="pb-2">Q4 · декабрь</th></tr></thead><tbody>{runRates.map((row) => <tr key={row[0]} className="border-t border-white/7"><td className="py-2.5 pr-3 text-xs font-medium text-white">{row[0]}</td>{row.slice(1).map((value) => <td key={value} className="py-2.5 pr-3 text-xs text-white/85">{value}</td>)}</tr>)}</tbody></table>
+    </div>
+    <p className="mt-3 text-[11px] leading-5 text-[var(--wb-muted)]">Q2–Q4 — плановая интерполяция выходного темпа до годовой цели; это не сумма эффектов фич и требует перебазирования после каждого квартала.</p>
+  </VisualShell>;
+}
+
+function DriverModelVisual() {
+  const driverRows = [
+    ["Fill Rate", "59,0%", "70,0%", "80,0%", "85,0%", "Рычаг 1"],
+    ["Retention / эффективный LT", "1,51", "2,0", "3,0", "4,2", "Рычаг 2"],
+    ["CR новых в 1-й депозит", "14,3%", "29,9%", "32,1%", "43,0%", "Рычаг 3"],
+  ] as const;
+  const isolated = [
+    ["AS-IS", "2,462 / 0,384", "2,462 / 0,384", "2,462 / 0,384"],
+    ["Только Fill Rate", "2,921 / 0,456", "3,338 / 0,521", "3,547 / 0,553"],
+    ["Только Retention/LT", "3,262 / 0,509", "4,893 / 0,763", "6,850 / 1,069"],
+    ["Только CR 1-го депозита", "5,153 / 0,804", "5,534 / 0,863", "7,407 / 1,155"],
+    ["Все три драйвера", "8,100 / 1,264", "14,911 / 2,326", "29,690 / 4,632"],
+  ] as const;
+  const outcome = [["AS-IS", "2,462", "0,384"], ["ТБУ-1", "8,100", "1,264"], ["Реалистичный", "14,911", "2,326"], ["ТБУ-2", "29,690", "4,632"]] as const;
+  return <VisualShell>
+    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">{outcome.map(([label, gmv, cm], index) => <div key={label} className={cn("rounded-xl border p-3", index === 0 ? "border-white/10 bg-white/[0.025]" : label === "Реалистичный" ? "border-[var(--wb-teal)]/30 bg-[var(--wb-teal)]/8" : "border-white/8 bg-white/[0.02]")}><p className="text-[11px] font-medium text-white">{label}</p><p className="mt-3 text-lg font-semibold text-white">{gmv} <span className="text-xs font-normal text-[var(--wb-muted)]">GMV</span></p><p className="text-sm text-[var(--wb-teal)]">{cm} <span className="text-[11px] text-[var(--wb-muted)]">CM</span></p></div>)}</div>
+    <div className="mt-3 grid gap-3 xl:grid-cols-[0.9fr_1.1fr]">
+      <div className="overflow-x-auto rounded-xl border border-white/8 bg-white/[0.02] p-3"><p className="mb-2 text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-teal)] uppercase">Три управляемых переменные</p><table className="w-full min-w-[620px] text-left"><thead className="text-[9px] font-semibold tracking-[0.08em] text-[var(--wb-muted)] uppercase"><tr><th className="pb-2 pr-2">Драйвер</th><th className="pb-2 pr-2">AS-IS</th><th className="pb-2 pr-2">ТБУ-1</th><th className="pb-2 pr-2">Реал.</th><th className="pb-2 pr-2">ТБУ-2</th><th className="pb-2">Статус</th></tr></thead><tbody>{driverRows.map((row) => <tr key={row[0]} className="border-t border-white/7"><td className="py-2 pr-2 text-[11px] font-medium text-white">{row[0]}</td>{row.slice(1).map((value) => <td key={value} className="py-2 pr-2 text-[11px] text-white/80">{value}</td>)}</tr>)}</tbody></table><div className="mt-3 grid gap-2 border-t border-white/8 pt-3 text-[11px] leading-4 text-[var(--wb-muted)]"><p><span className="font-medium text-white/85">CM margin 15,6%</span> — обязательная фиксированная метрика, не рычаг.</p><p><span className="font-medium text-white/85">75,8% count FR зрелой independent-когорты</span> — продуктовая метрика наблюдения, не финансовый GMV-драйвер.</p></div></div>
+      <div className="overflow-x-auto rounded-xl border border-white/8 bg-white/[0.02] p-3"><div className="mb-2 flex flex-wrap items-end justify-between gap-2"><p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-orange)] uppercase">Изолированная замена одного драйвера</p><p className="text-[10px] text-[var(--wb-muted)]">GMV / CM, млн ₽ в месяц</p></div><table className="w-full min-w-[630px] text-left"><thead className="text-[9px] font-semibold tracking-[0.08em] text-[var(--wb-muted)] uppercase"><tr><th className="pb-2 pr-2">Расчёт</th><th className="pb-2 pr-2">ТБУ-1</th><th className="pb-2 pr-2">Реалистичный</th><th className="pb-2">ТБУ-2</th></tr></thead><tbody>{isolated.map((row, index) => <tr key={row[0]} className={cn("border-t border-white/7", index === isolated.length - 1 && "bg-[var(--wb-teal)]/7")}><td className="py-2 pr-2 text-[11px] font-medium text-white">{row[0]}</td>{row.slice(1).map((value) => <td key={value} className="py-2 pr-2 text-[11px] text-white/85">{value}</td>)}</tr>)}</tbody></table><p className="mt-3 border-t border-white/8 pt-3 text-[11px] leading-4 text-[var(--wb-muted)]">Совместный результат не равен сумме строк: три переменные перемножаются. Это взаимодействие модели, а не четвёртый драйвер.</p></div>
+    </div>
+  </VisualShell>;
 }
 
 function StateCard({ title, items, tone }: { title: string; items: string[]; tone: string }) {
@@ -232,15 +271,27 @@ function LeverCard({ icon: Icon, title, detail }: { icon: typeof Gauge; title: s
 }
 
 function InitiativesVisual() {
-  const rows = [
-    ["Исполнение", "Fill Rate", "+0-10 п.п.", "Статусы → замены → устойчивость"],
-    ["Надёжность Supply", "auto-timeout", "−4-9 п.п.", "SLA → замены → нормы"],
-    ["Повторяемая кампания", "Activity Retention", "+0-8 п.п.", "Когорты → отчёт → LT"],
-    ["Agency Workspace", "РК на агентство", "+0-1 РК/мес.", "Роли → повтор → портфель"],
-    ["Data Coverage", "Coverage Telegram", "+20-32 п.п.", "Модель → карточка → валидация"],
-    ["Пилоты", "Reinvestment / UGC", "0-5% / 0 в base", "Правила → пилот → решение"],
-  ];
-  return <VisualShell><div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left"><thead className="text-[10px] font-semibold tracking-[0.12em] text-[var(--wb-muted)] uppercase"><tr><th className="pb-3 pr-3">Пакет</th><th className="pb-3 pr-3">Драйвер</th><th className="pb-3 pr-3">Диапазон</th><th className="pb-3">Квартальный путь</th></tr></thead><tbody>{rows.map((row) => <tr key={row[0]} className="border-t border-white/7"><td className="py-3 pr-3 text-sm font-medium text-white">{row[0]}</td><td className="py-3 pr-3 text-sm text-white/80">{row[1]}</td><td className="py-3 pr-3 text-sm text-[var(--wb-teal)]">{row[2]}</td><td className="py-3 text-sm text-[var(--wb-muted)]">{row[3]}</td></tr>)}</tbody></table></div><p className="mt-3 flex items-start gap-2 rounded-lg border border-[var(--wb-orange)]/20 bg-[var(--wb-orange)]/6 p-3 text-xs leading-5 text-[var(--wb-muted)]"><CircleDollarSign className="mt-0.5 size-4 shrink-0 text-[var(--wb-orange)]" />Диапазоны относятся к драйверам. Их нельзя складывать в обещание GMV или CM при пересечении инициатив.</p></VisualShell>;
+  const losses = [
+    ["Timeout", "16,52 п.п.", "2 537", "Подтверждённый loss bucket"],
+    ["Отказ блогера", "5,83 п.п.", "896", "Подтверждённый loss bucket"],
+    ["Прочие отмены", "1,82 п.п.", "280", "Сначала выяснить actor + reason"],
+    ["Нет данных / WIP", "1,41% / 1,09%", "222 / 172", "Исключены из mature baseline"],
+  ] as const;
+  const mechanisms = [
+    ["1", "Пессимизация timeout", "30 дней после timeout"],
+    ["2", "Positive reliability tag", "Видимый сигнал надёжности"],
+    ["3", "Reliability в WOW Score", "≈10% веса в выдаче, карточках и визарде"],
+    ["4", "Automatic overbooking", "Резерв автоматически подставляется при timeout / отказе"],
+  ] as const;
+  const outcomes = [["Конс.", "+2,61 п.п.", "78,44%"], ["Рабочая", "+4,06 п.п.", "79,89%"], ["Верхняя", "+5,86 п.п.", "81,69%"]] as const;
+  return <VisualShell>
+    <div className="grid gap-3 xl:grid-cols-[0.95fr_1.25fr_0.8fr]">
+      <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3"><div className="flex items-end justify-between gap-2"><div><p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-orange)] uppercase">Текущее: разложение потерь</p><p className="mt-2 text-2xl font-semibold text-white">75,83%</p><p className="text-[11px] text-[var(--wb-muted)]">count FR зрелой independent-когорты</p></div><p className="text-right text-[10px] leading-4 text-[var(--wb-muted)]">N = 15 755<br/>без 222 no-data и 172 WIP</p></div><div className="mt-3 space-y-0">{losses.map(([label, share, count, note]) => <div key={label} className="grid grid-cols-[1fr_auto] gap-2 border-t border-white/7 py-2.5"><div><p className="text-xs font-medium text-white">{label}</p><p className="mt-0.5 text-[10px] leading-4 text-[var(--wb-muted)]">{note}</p></div><div className="text-right"><p className="text-sm font-semibold text-white">{share}</p><p className="text-[10px] text-[var(--wb-muted)]">{count}</p></div></div>)}</div></div>
+      <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3"><p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-teal)] uppercase">Механизм: надёжный выбор → восстановление</p><div className="mt-3 grid gap-2 sm:grid-cols-2">{mechanisms.map(([number, title, detail], index) => <div key={title} className={cn("rounded-lg border p-3", index === 3 ? "border-[var(--wb-purple)]/25 bg-[var(--wb-purple)]/8" : "border-white/8 bg-white/[0.025]")}><div className="flex items-center gap-2"><span className="grid size-5 place-items-center rounded-md bg-white/10 text-[10px] font-semibold text-white">{number}</span><p className="text-xs font-medium text-white">{title}</p></div><p className="mt-2 text-[11px] leading-4 text-[var(--wb-muted)]">{detail}</p></div>)}</div><p className="mt-3 rounded-lg border border-[var(--wb-orange)]/20 bg-[var(--wb-orange)]/6 p-2.5 text-[11px] leading-4 text-white/80">Сначала снижаем вероятность первичного плохого выбора; затем восстановление возвращает только остаток потерь. Это один совместный пакет, не четыре независимых uplift.</p></div>
+      <div className="rounded-xl border border-[var(--wb-teal)]/20 bg-[var(--wb-teal)]/6 p-3"><p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-teal)] uppercase">Ожидаемый: проверяемая гипотеза</p><p className="mt-2 text-sm leading-5 text-white/85">Цель — count FR после пакета, не прогноз GMV/CM.</p><div className="mt-3 space-y-2">{outcomes.map(([label, delta, target], index) => <div key={label} className={cn("rounded-lg border p-3", index === 1 ? "border-[var(--wb-teal)]/30 bg-[var(--wb-teal)]/10" : "border-white/8 bg-white/[0.025]")}><div className="flex items-center justify-between gap-2"><p className="text-xs font-medium text-white">{label}</p><p className="text-xs font-semibold text-[var(--wb-teal)]">{delta}</p></div><p className="mt-1 text-lg font-semibold text-white">{target} FR</p></div>)}</div></div>
+    </div>
+    <p className="mt-3 flex items-start gap-2 text-[11px] leading-5 text-[var(--wb-muted)]"><CircleDollarSign className="mt-0.5 size-3.5 shrink-0 text-[var(--wb-orange)]" />Формула: ΔFR selection = S × p; ΔFR overbooking = (S − ΔFR selection) × r; S = timeout + отказ. Рабочая гипотеза: p = 7%, r = 12%. Эффект подтверждается инкрементальным published rate при сохранении качества.</p>
+  </VisualShell>;
 }
 
 function DecisionsVisual() {
@@ -256,7 +307,7 @@ function DecisionsVisual() {
 }
 
 function Agenda({ currentIndex, onSelect }: { currentIndex: number; onSelect: (index: number) => void }) {
-  return <aside className="absolute top-[94px] right-5 left-5 z-20 max-h-[calc(100vh-150px)] overflow-y-auto rounded-2xl border border-white/10 bg-[rgba(10,18,32,0.98)] p-4 shadow-2xl backdrop-blur sm:left-auto sm:w-[410px] sm:right-8 lg:right-10"><div className="mb-3 flex items-center gap-2"><List className="size-4 text-[var(--wb-teal)]" /><div><p className="text-sm font-semibold text-white">Маршрут защиты</p><p className="text-xs text-[var(--wb-muted)]">Девять управленческих экранов</p></div></div><div className="space-y-1">{presentationSlides.map((item, index) => <button key={item.id} type="button" onClick={() => onSelect(index)} aria-current={currentIndex === index ? "step" : undefined} className={cn("flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors", currentIndex === index ? "bg-white/10" : "hover:bg-white/5")}><span className="pt-0.5 font-mono text-xs text-[var(--wb-muted)]">{String(index + 1).padStart(2, "0")}</span><span><span className="block text-sm font-medium text-white">{item.kicker.replace(/^\d+\s\/\s/, "")}</span><span className="mt-0.5 block text-xs leading-5 text-[var(--wb-muted)]">{item.title}</span></span></button>)}</div></aside>;
+  return <aside className="absolute top-[94px] right-5 left-5 z-20 max-h-[calc(100vh-150px)] overflow-y-auto rounded-2xl border border-white/10 bg-[rgba(10,18,32,0.98)] p-4 shadow-2xl backdrop-blur sm:left-auto sm:w-[410px] sm:right-8 lg:right-10"><div className="mb-3 flex items-center gap-2"><List className="size-4 text-[var(--wb-teal)]" /><div><p className="text-sm font-semibold text-white">Маршрут защиты</p><p className="text-xs text-[var(--wb-muted)]">Десять управленческих экранов</p></div></div><div className="space-y-1">{presentationSlides.map((item, index) => <button key={item.id} type="button" onClick={() => onSelect(index)} aria-current={currentIndex === index ? "step" : undefined} className={cn("flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors", currentIndex === index ? "bg-white/10" : "hover:bg-white/5")}><span className="pt-0.5 font-mono text-xs text-[var(--wb-muted)]">{String(index + 1).padStart(2, "0")}</span><span><span className="block text-sm font-medium text-white">{item.kicker.replace(/^\d+\s\/\s/, "")}</span><span className="mt-0.5 block text-xs leading-5 text-[var(--wb-muted)]">{item.title}</span></span></button>)}</div></aside>;
 }
 
 function SpeakerNotes({ note, sources }: { note: typeof presentationNotes[number] | undefined; sources: typeof evidenceRegistry }) {

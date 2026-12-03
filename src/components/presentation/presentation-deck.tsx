@@ -41,39 +41,25 @@ const accentTextClasses = {
   orange: "text-[var(--wb-orange)]",
 };
 
-export function PresentationDeck() {
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [hydrated, setHydrated] = useState(false);
+const activePresentationSlides = presentationSlides.filter((slide) => !slide.hidden);
+
+export function PresentationDeck({ initialSlide = 1 }: { initialSlide?: number }) {
+  const initialIndex = Math.min(Math.max(initialSlide - 1, 0), activePresentationSlides.length - 1);
+  const [slideIndex, setSlideIndex] = useState(initialIndex);
   const [showAgenda, setShowAgenda] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
-  const slide = presentationSlides[slideIndex];
+  const slide = activePresentationSlides[slideIndex];
   const note = presentationNotes.find((item) => item.slideId === slide.id);
   const sources = useMemo(
     () => evidenceRegistry.filter((record) => note?.sourceIds.includes(record.id)),
     [note]
   );
   const isFirst = slideIndex === 0;
-  const isLast = slideIndex === presentationSlides.length - 1;
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const initial = Number(new URLSearchParams(window.location.search).get("slide"));
-      if (Number.isInteger(initial) && initial >= 1 && initial <= presentationSlides.length) setSlideIndex(initial - 1);
-      setHydrated(true);
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    const params = new URLSearchParams(window.location.search);
-    params.set("slide", String(slideIndex + 1));
-    window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
-  }, [hydrated, slideIndex]);
+  const isLast = slideIndex === activePresentationSlides.length - 1;
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") setSlideIndex((current) => Math.min(current + 1, presentationSlides.length - 1));
+      if (event.key === "ArrowRight") setSlideIndex((current) => Math.min(current + 1, activePresentationSlides.length - 1));
       if (event.key === "ArrowLeft") setSlideIndex((current) => Math.max(current - 1, 0));
       if (event.key.toLowerCase() === "f") document.documentElement.requestFullscreen?.();
       if (event.key.toLowerCase() === "m") { setShowAgenda((current) => !current); setShowNotes(false); }
@@ -105,7 +91,7 @@ export function PresentationDeck() {
             <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", accentClasses[slide.accent])}><Presentation className="size-5" /></span>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold">WOWBLOGGER</p>
-              <p className="truncate text-xs text-[var(--wb-muted)]">Стратегия Platform · {String(slideIndex + 1).padStart(2, "0")} / {String(presentationSlides.length).padStart(2, "0")}</p>
+              <p className="truncate text-xs text-[var(--wb-muted)]">Тактическое Q1-планирование · {String(slideIndex + 1).padStart(2, "0")} / {String(activePresentationSlides.length).padStart(2, "0")}</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2">
@@ -119,7 +105,7 @@ export function PresentationDeck() {
         </header>
 
         <div className="mt-6 h-1 overflow-hidden rounded-full bg-white/7">
-          <div className={cn("h-full transition-all duration-300", slide.accent === "teal" ? "bg-[var(--wb-teal)]" : slide.accent === "purple" ? "bg-[var(--wb-purple)]" : "bg-[var(--wb-orange)]")} style={{ width: `${((slideIndex + 1) / presentationSlides.length) * 100}%` }} />
+          <div className={cn("h-full transition-all duration-300", slide.accent === "teal" ? "bg-[var(--wb-teal)]" : slide.accent === "purple" ? "bg-[var(--wb-purple)]" : "bg-[var(--wb-orange)]")} style={{ width: `${((slideIndex + 1) / activePresentationSlides.length) * 100}%` }} />
         </div>
 
         {showAgenda && <Agenda currentIndex={slideIndex} onSelect={selectSlide} />}
@@ -142,8 +128,8 @@ export function PresentationDeck() {
         <footer className="flex flex-col gap-4 border-t border-white/8 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[var(--wb-muted)]">← / → - навигация · M - маршрут · N - заметки · F - полный экран · Esc - закрыть</p>
           <div className="flex gap-2">
-            <Button variant="outline" className="border-white/10 bg-white/5 text-white hover:bg-white/10 hover:text-white" onClick={() => setSlideIndex((current) => Math.max(current - 1, 0))} disabled={isFirst}><ArrowLeft className="size-4" />Назад</Button>
-            <Button className={accentClasses[slide.accent]} onClick={() => setSlideIndex((current) => Math.min(current + 1, presentationSlides.length - 1))} disabled={isLast}>Далее<ArrowRight className="size-4" /></Button>
+            {isFirst ? <Button variant="outline" className="border-white/10 bg-white/5 text-white hover:bg-white/10 hover:text-white" disabled><ArrowLeft className="size-4" />Назад</Button> : <Button variant="outline" className="border-white/10 bg-white/5 text-white hover:bg-white/10 hover:text-white" asChild><Link href={`/present?slide=${slideIndex}`}><ArrowLeft className="size-4" />Назад</Link></Button>}
+            {isLast ? <Button className={accentClasses[slide.accent]} disabled>Далее<ArrowRight className="size-4" /></Button> : <Button className={accentClasses[slide.accent]} asChild><Link href={`/present?slide=${slideIndex + 2}`}>Далее<ArrowRight className="size-4" /></Link></Button>}
           </div>
         </footer>
       </div>
@@ -182,53 +168,141 @@ function ChoiceVisual() {
 
 function TransitionVisual() {
   const scenarios = [
-    ["ТБУ-1", "8,10", "1,264", "border-white/10 bg-white/[0.025]"],
-    ["Реалистичный", "14,91", "2,326", "border-[var(--wb-teal)]/30 bg-[var(--wb-teal)]/8"],
-    ["ТБУ-2", "29,69", "4,632", "border-[var(--wb-purple)]/30 bg-[var(--wb-purple)]/9"],
+    {
+      name: "ТБУ-1",
+      description: "Достижимый и удерживаемый уровень исполнения.",
+      q1: ["3,167", "0,494"],
+      q4: ["8,100", "1,264"],
+      tone: "border-white/12 bg-white/[0.025]",
+      levers: [
+        ["Fill Rate", ["59,0%", "61,0%", "64,0%", "67,0%", "70,0%"], [59, 61, 64, 67, 70], "2,921 / 0,456"],
+        ["Retention / LT", ["1,51", "1,57", "1,71", "1,86", "2,0"], [1.51, 1.57, 1.71, 1.86, 2], "3,262 / 0,509"],
+        ["CR 1-го депозита", ["14,3%", "17,1%", "21,2%", "25,2%", "29,9%"], [14.3, 17.1, 21.2, 25.2, 29.9], "5,153 / 0,804"],
+      ],
+    },
+    {
+      name: "Реалистичный",
+      description: "Рабочая траектория к 14,9 млн ₽ GMV в месяц.",
+      q1: ["4,018", "0,627"],
+      q4: ["14,911", "2,326"],
+      tone: "border-[var(--wb-teal)]/35 bg-[var(--wb-teal)]/8",
+      levers: [
+        ["Fill Rate", ["59,0%", "64,5%", "69,7%", "74,8%", "80,0%"], [59, 64.5, 69.7, 74.8, 80], "3,338 / 0,521"],
+        ["Retention / LT", ["1,51", "1,70", "2,13", "2,57", "3,0"], [1.51, 1.7, 2.13, 2.57, 3], "4,893 / 0,763"],
+        ["CR 1-го депозита", ["14,3%", "19,0%", "23,1%", "27,3%", "32,1%"], [14.3, 19, 23.1, 27.3, 32.1], "5,534 / 0,863"],
+      ],
+    },
+    {
+      name: "ТБУ-2",
+      description: "Верхняя траектория; потребует более сильной системы.",
+      q1: ["5,866", "0,915"],
+      q4: ["29,690", "4,632"],
+      tone: "border-[var(--wb-purple)]/35 bg-[var(--wb-purple)]/9",
+      levers: [
+        ["Fill Rate", ["59,0%", "68,0%", "73,6%", "79,3%", "85,0%"], [59, 68, 73.6, 79.3, 85], "3,547 / 0,553"],
+        ["Retention / LT", ["1,51", "1,85", "2,63", "3,42", "4,2"], [1.51, 1.85, 2.63, 3.42, 4.2], "6,850 / 1,069"],
+        ["CR 1-го депозита", ["14,3%", "24,2%", "30,2%", "36,2%", "43,0%"], [14.3, 24.2, 30.2, 36.2, 43], "7,407 / 1,155"],
+      ],
+    },
   ] as const;
-  const runRates = [
-    ["ТБУ-1", "3,167 / 0,494", "4,811 / 0,751", "6,456 / 1,007", "8,100 / 1,264"],
-    ["Реалистичный", "4,018 / 0,627", "7,649 / 1,193", "11,280 / 1,760", "14,911 / 2,326"],
-    ["ТБУ-2", "5,866 / 0,915", "13,807 / 2,154", "21,749 / 3,393", "29,690 / 4,632"],
-  ] as const;
-  return <VisualShell>
-    <div className="grid gap-3 xl:grid-cols-[0.86fr_2.14fr]">
-      <StateCard title="AS-IS · октябрь 2026" tone="border-[var(--wb-red)]/25 bg-[var(--wb-red)]/7" items={["GMV 2,462 млн ₽ / мес.", "CM 0,384 млн ₽ / мес.", "CM margin 15,6% фиксирована"]} />
-      <div className="grid gap-3 sm:grid-cols-3">{scenarios.map(([label, gmv, cm, tone]) => <div key={label} className={cn("rounded-xl border p-4", tone)}><p className="text-xs font-semibold text-white">{label}</p><p className="mt-4 text-2xl font-semibold tracking-tight text-white">{gmv} млн ₽</p><p className="text-[11px] text-[var(--wb-muted)]">GMV / мес. на годовой цели</p><p className="mt-3 border-t border-white/8 pt-3 text-sm font-medium text-[var(--wb-teal)]">{cm} млн ₽ CM</p></div>)}</div>
+  const quarters = ["4Q26", "1Q27", "2Q27", "3Q27", "4Q27"] as const;
+
+  return <VisualShell className="max-w-6xl">
+    <div className="grid gap-3 rounded-xl border border-[var(--wb-orange)]/25 bg-[var(--wb-orange)]/7 p-4 lg:grid-cols-[1.15fr_1fr]">
+      <div><p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-orange)] uppercase">Единая стартовая точка · baseline 4Q26</p><p className="mt-2 text-xl font-semibold text-white">2,462 млн ₽ GMV · 0,384 млн ₽ CM / месяц</p></div>
+      <div className="grid grid-cols-3 gap-2 text-center">{[["Fill Rate", "59,0%"], ["Retention / LT", "1,51"], ["CR 1-го депозита", "14,3%"]].map(([label, value]) => <div key={label} className="rounded-lg border border-white/10 bg-white/[0.035] px-2 py-2"><p className="text-[9px] leading-3 text-[var(--wb-muted)]">{label}</p><p className="mt-1 text-sm font-semibold text-white">{value}</p></div>)}</div>
     </div>
-    <div className="mt-4 overflow-x-auto rounded-xl border border-white/8 bg-white/[0.02] p-3">
-      <div className="mb-2 flex flex-wrap items-end justify-between gap-2"><p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-orange)] uppercase">Квартальный выходной темп</p><p className="text-[11px] text-[var(--wb-muted)]">GMV / CM, млн ₽ в месяц; Q1 — мартовский ориентир</p></div>
-      <table className="w-full min-w-[720px] text-left"><thead className="text-[10px] font-semibold tracking-[0.1em] text-[var(--wb-muted)] uppercase"><tr><th className="pb-2 pr-3">Сценарий</th><th className="pb-2 pr-3">Q1 · март</th><th className="pb-2 pr-3">Q2 · июнь</th><th className="pb-2 pr-3">Q3 · сентябрь</th><th className="pb-2">Q4 · декабрь</th></tr></thead><tbody>{runRates.map((row) => <tr key={row[0]} className="border-t border-white/7"><td className="py-2.5 pr-3 text-xs font-medium text-white">{row[0]}</td>{row.slice(1).map((value) => <td key={value} className="py-2.5 pr-3 text-xs text-white/85">{value}</td>)}</tr>)}</tbody></table>
-    </div>
-    <p className="mt-3 text-[11px] leading-5 text-[var(--wb-muted)]">Q2–Q4 — плановая интерполяция выходного темпа до годовой цели; это не сумма эффектов фич и требует перебазирования после каждого квартала.</p>
+
+    <div className="mt-4 grid gap-3 lg:grid-cols-3">{scenarios.map((scenario, scenarioIndex) => <section key={scenario.name} className={cn("flex min-w-0 flex-col rounded-xl border p-4", scenario.tone)}>
+      <div className="border-b border-white/8 pb-3"><div className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-md bg-white/10 text-[11px] font-semibold text-white">{scenarioIndex + 1}</span><p className="text-base font-semibold text-white">{scenario.name}</p></div><p className="mt-1 min-h-8 text-[11px] leading-4 text-[var(--wb-muted)]">{scenario.description}</p><div className="mt-3 grid grid-cols-2 gap-2"><div className="rounded-lg border border-white/10 bg-[rgba(10,18,32,0.25)] px-3 py-2"><p className="text-[9px] font-semibold tracking-[0.09em] text-[var(--wb-muted)] uppercase">1Q27 · выходной темп</p><p className="mt-1 text-sm font-semibold text-white">{scenario.q1[0]} <span className="font-normal text-[10px] text-[var(--wb-muted)]">GMV</span> <span className="text-[var(--wb-teal)]">/ {scenario.q1[1]} CM</span></p></div><div className="rounded-lg border border-[var(--wb-teal)]/25 bg-[var(--wb-teal)]/6 px-3 py-2"><p className="text-[9px] font-semibold tracking-[0.09em] text-[var(--wb-teal)] uppercase">4Q27 · годовая цель</p><p className="mt-1 text-sm font-semibold text-white">{scenario.q4[0]} <span className="font-normal text-[10px] text-[var(--wb-muted)]">GMV</span> <span className="text-[var(--wb-teal)]">/ {scenario.q4[1]} CM</span></p></div></div></div>
+      <div className="mt-3 space-y-2">{scenario.levers.map(([lever, values, rawValues, isolated]) => <div key={lever} className="rounded-lg border border-white/8 bg-[rgba(10,18,32,0.22)] p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-semibold text-white">{lever}</p><p className="text-[10px] text-[var(--wb-orange)]">отдельно: {isolated}</p></div><QuarterTrend quarters={quarters} values={values} rawValues={rawValues} /><p className="mt-2 border-t border-white/8 pt-2 text-[10px] leading-4 text-[var(--wb-muted)]">Линия — целевая траектория на конец квартала. Отдельно: GMV / CM, млн ₽ в месяц, если годовой цели достигает только этот рычаг.</p></div>)}</div>
+    </section>)}</div>
+
+    <p className="mt-3 text-[11px] leading-5 text-[var(--wb-muted)]">После 1Q27 значения 2Q–3Q — плановая интерполяция к годовой цели 4Q27 и будут перебазироваться по факту каждого квартала. Совместная цель не равна сумме карточек: драйверы перемножаются. CM рассчитан при фиксированной марже 15,6%.</p>
   </VisualShell>;
+}
+
+function QuarterTrend({ quarters, values, rawValues }: { quarters: readonly string[]; values: readonly string[]; rawValues: readonly number[] }) {
+  const min = Math.min(...rawValues);
+  const max = Math.max(...rawValues);
+  const range = max - min || 1;
+  const point = (value: number, index: number) => {
+    const x = 12 + (index * 256) / Math.max(rawValues.length - 1, 1);
+    const y = 43 - ((value - min) / range) * 32;
+    return { x, y };
+  };
+  const points = rawValues.map(point);
+  const path = points.map(({ x, y }) => `${x},${y}`).join(" ");
+
+  return <div className="mt-2.5" aria-label={`Траектория от ${values[0]} до ${values[values.length - 1]}`}>
+    <svg className="h-14 w-full" viewBox="0 0 280 56" preserveAspectRatio="none" role="img" aria-hidden="true">
+      <line x1="12" x2="268" y1="43" y2="43" stroke="rgba(255,255,255,0.13)" strokeWidth="1" />
+      <line x1="12" x2="268" y1="27" y2="27" stroke="rgba(255,255,255,0.06)" strokeWidth="1" strokeDasharray="2 3" />
+      <polyline points={path} fill="none" stroke="var(--wb-teal)" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
+      {points.map(({ x, y }, index) => <circle key={quarters[index]} cx={x} cy={y} r={index === 0 || index === points.length - 1 ? "3.4" : "2.5"} fill={index === 0 ? "white" : index === points.length - 1 ? "var(--wb-teal)" : "var(--wb-navy)"} stroke={index === 0 ? "white" : "var(--wb-teal)"} strokeWidth="1.3" />)}
+    </svg>
+    <div className="grid grid-cols-5 gap-0 text-center">{values.map((value, index) => <div key={quarters[index]}><p className="text-[9px] text-[var(--wb-muted)]">{quarters[index]}</p><p className={cn("mt-0.5 text-[11px] font-semibold", index === 0 ? "text-white" : index === values.length - 1 ? "text-[var(--wb-teal)]" : "text-white/85")}>{value}</p></div>)}</div>
+  </div>;
 }
 
 function DriverModelVisual() {
-  const driverRows = [
-    ["Fill Rate", "59,0%", "70,0%", "80,0%", "85,0%", "Рычаг 1"],
-    ["Retention / эффективный LT", "1,51", "2,0", "3,0", "4,2", "Рычаг 2"],
-    ["CR новых в 1-й депозит", "14,3%", "29,9%", "32,1%", "43,0%", "Рычаг 3"],
+  const scenarios = [
+    { name: "ТБУ-1", gmv: "3,167", cm: "0,494", tone: "border-white/12 bg-white/[0.025]", drivers: [["Fill Rate", "59,0%", "61,0%", "+2,0 п.п."], ["Retention / LT", "1,51", "1,57", "+0,06"], ["CR 1-го депозита", "14,3%", "17,1%", "+2,8 п.п."]] },
+    { name: "Реалистичный", gmv: "4,018", cm: "0,627", tone: "border-[var(--wb-teal)]/35 bg-[var(--wb-teal)]/8", drivers: [["Fill Rate", "59,0%", "64,5%", "+5,5 п.п."], ["Retention / LT", "1,51", "1,70", "+0,19"], ["CR 1-го депозита", "14,3%", "19,0%", "+4,7 п.п."]] },
+    { name: "ТБУ-2", gmv: "5,866", cm: "0,915", tone: "border-[var(--wb-purple)]/35 bg-[var(--wb-purple)]/9", drivers: [["Fill Rate", "59,0%", "68,0%", "+9,0 п.п."], ["Retention / LT", "1,51", "1,85", "+0,34"], ["CR 1-го депозита", "14,3%", "24,2%", "+9,9 п.п."]] },
   ] as const;
-  const isolated = [
-    ["AS-IS", "2,462 / 0,384", "2,462 / 0,384", "2,462 / 0,384"],
-    ["Только Fill Rate", "2,921 / 0,456", "3,338 / 0,521", "3,547 / 0,553"],
-    ["Только Retention/LT", "3,262 / 0,509", "4,893 / 0,763", "6,850 / 1,069"],
-    ["Только CR 1-го депозита", "5,153 / 0,804", "5,534 / 0,863", "7,407 / 1,155"],
-    ["Все три драйвера", "8,100 / 1,264", "14,911 / 2,326", "29,690 / 4,632"],
+  const workstreams = [
+    {
+      driver: "Fill Rate",
+      baseline: "59,0%",
+      targets: ["61,0%", "64,5%", "68,0%"],
+      note: "Финансовый Fill Rate — квартальный outcome. Count FR зрелой independent-когорты используется для диагностики причин, а не как прямой GMV forecast.",
+      components: [
+        ["Квалифицированный запрос и eligible Supply", "Нет измеренного baseline по полноте брифа и наличию релевантного Supply до отправки заявки.", "Обязательные статусы брифа; структурированные атрибуты Supply и проверка релевантности до заявки."],
+        ["Ответ и подтверждение блогера", "Timeout — 16,52 п.п. mature independent count FR; это подтверждённая потеря исполнения.", "30-дневная пессимизация timeout-каналов; positive reliability tag; reliability index около 10% в WOW Score."],
+        ["Отказ, отмена и восстановление", "Отказ блогера — 5,83 п.п.; прочие подтверждённые отмены — 1,82 п.п. count FR. Причины остальных отмен ещё требуют разметки.", "Actor/reason taxonomy; резерв и automatic overbooking только на остатке timeout/отказов; published rate как критерий проверки."],
+      ],
+    },
+    {
+      driver: "Retention / LT",
+      baseline: "1,51",
+      targets: ["1,57", "1,70", "1,85"],
+      note: "В Q1 признаётся только ранний когортный эффект; полный годовой LT в Q1 не засчитывается заранее.",
+      components: [
+        ["Первый published после депозита", "Нет отдельного baseline first deposit → first published за 30 дней в текущей модели.", "Надёжный путь первой кампании; событие first published ≤30 дней; совместная проверка с Fill Rate."],
+        ["Closeout → следующий запуск", "После результата не зафиксирован единый следующий action и причина, по которой клиент не запускает кампанию снова.", "Минимальный closeout, видимый результат и следующий сценарий кампании; событие closeout → next campaign."],
+        ["Непрерывная когортная цепочка", "Пропуск месяца завершает retention-цепочку; строгие RR2/RR3 пока не калиброваны на доступной детализации.", "Когортный dashboard по published; RR2/RR3 без пропуска. Реактивация после разрыва — отдельная воронка, не часть LT."],
+      ],
+    },
+    {
+      driver: "CR 1-го депозита",
+      baseline: "14,3%",
+      targets: ["17,1%", "19,0%", "24,2%"],
+      note: "CR — регистрация → первый успешный top-up. Конверсию первого депозита в first published модель первого прохода держит фиксированной.",
+      components: [
+        ["Старт кампании и completion брифа", "Нет согласованного разреза drop-off: регистрация → campaign-ready → полный бриф.", "Guided first-campaign path; обязательные этапы и события completion по каждому шагу."],
+        ["Релевантный Supply до оплаты", "Пока не измерено, находит ли новый клиент релевантный вариант до top-up и где теряет уверенность.", "Подбор до оплаты на структурированных данных; явные параметры пакета и релевантность Supply."],
+        ["Старт платежа → успешный top-up", "Нет baseline по старту платежа, ошибкам и времени до successful top-up.", "События payment started / failed / successful; taxonomy ошибок; устранение подтверждённых технических барьеров."],
+      ],
+    },
   ] as const;
-  const outcome = [["AS-IS", "2,462", "0,384"], ["ТБУ-1", "8,100", "1,264"], ["Реалистичный", "14,911", "2,326"], ["ТБУ-2", "29,690", "4,632"]] as const;
-  return <VisualShell>
-    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">{outcome.map(([label, gmv, cm], index) => <div key={label} className={cn("rounded-xl border p-3", index === 0 ? "border-white/10 bg-white/[0.025]" : label === "Реалистичный" ? "border-[var(--wb-teal)]/30 bg-[var(--wb-teal)]/8" : "border-white/8 bg-white/[0.02]")}><p className="text-[11px] font-medium text-white">{label}</p><p className="mt-3 text-lg font-semibold text-white">{gmv} <span className="text-xs font-normal text-[var(--wb-muted)]">GMV</span></p><p className="text-sm text-[var(--wb-teal)]">{cm} <span className="text-[11px] text-[var(--wb-muted)]">CM</span></p></div>)}</div>
-    <div className="mt-3 grid gap-3 xl:grid-cols-[0.9fr_1.1fr]">
-      <div className="overflow-x-auto rounded-xl border border-white/8 bg-white/[0.02] p-3"><p className="mb-2 text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-teal)] uppercase">Три управляемых переменные</p><table className="w-full min-w-[620px] text-left"><thead className="text-[9px] font-semibold tracking-[0.08em] text-[var(--wb-muted)] uppercase"><tr><th className="pb-2 pr-2">Драйвер</th><th className="pb-2 pr-2">AS-IS</th><th className="pb-2 pr-2">ТБУ-1</th><th className="pb-2 pr-2">Реал.</th><th className="pb-2 pr-2">ТБУ-2</th><th className="pb-2">Статус</th></tr></thead><tbody>{driverRows.map((row) => <tr key={row[0]} className="border-t border-white/7"><td className="py-2 pr-2 text-[11px] font-medium text-white">{row[0]}</td>{row.slice(1).map((value) => <td key={value} className="py-2 pr-2 text-[11px] text-white/80">{value}</td>)}</tr>)}</tbody></table><div className="mt-3 grid gap-2 border-t border-white/8 pt-3 text-[11px] leading-4 text-[var(--wb-muted)]"><p><span className="font-medium text-white/85">CM margin 15,6%</span> — обязательная фиксированная метрика, не рычаг.</p><p><span className="font-medium text-white/85">75,8% count FR зрелой independent-когорты</span> — продуктовая метрика наблюдения, не финансовый GMV-драйвер.</p></div></div>
-      <div className="overflow-x-auto rounded-xl border border-white/8 bg-white/[0.02] p-3"><div className="mb-2 flex flex-wrap items-end justify-between gap-2"><p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-orange)] uppercase">Изолированная замена одного драйвера</p><p className="text-[10px] text-[var(--wb-muted)]">GMV / CM, млн ₽ в месяц</p></div><table className="w-full min-w-[630px] text-left"><thead className="text-[9px] font-semibold tracking-[0.08em] text-[var(--wb-muted)] uppercase"><tr><th className="pb-2 pr-2">Расчёт</th><th className="pb-2 pr-2">ТБУ-1</th><th className="pb-2 pr-2">Реалистичный</th><th className="pb-2">ТБУ-2</th></tr></thead><tbody>{isolated.map((row, index) => <tr key={row[0]} className={cn("border-t border-white/7", index === isolated.length - 1 && "bg-[var(--wb-teal)]/7")}><td className="py-2 pr-2 text-[11px] font-medium text-white">{row[0]}</td>{row.slice(1).map((value) => <td key={value} className="py-2 pr-2 text-[11px] text-white/85">{value}</td>)}</tr>)}</tbody></table><p className="mt-3 border-t border-white/8 pt-3 text-[11px] leading-4 text-[var(--wb-muted)]">Совместный результат не равен сумме строк: три переменные перемножаются. Это взаимодействие модели, а не четвёртый драйвер.</p></div>
-    </div>
-  </VisualShell>;
-}
+  const finalRows = [
+    ["GMV, млн ₽ / мес.", "2,462", "3,167", "4,018", "5,866"],
+    ["CM, млн ₽ / мес.", "0,384", "0,494", "0,627", "0,915"],
+    ["Fill Rate", "59,0%", "61,0%", "64,5%", "68,0%"],
+    ["Retention / LT", "1,51", "1,57", "1,70", "1,85"],
+    ["CR 1-го депозита", "14,3%", "17,1%", "19,0%", "24,2%"],
+  ] as const;
 
-function StateCard({ title, items, tone }: { title: string; items: string[]; tone: string }) {
-  return <div className={cn("rounded-xl border p-4", tone)}><p className="text-[10px] font-semibold tracking-[0.14em] text-white/55 uppercase">{title}</p><div className="mt-4 space-y-3">{items.map((item) => <div key={item} className="flex gap-2.5 text-sm leading-5 text-white/90"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-white/70" />{item}</div>)}</div></div>;
+  return <VisualShell>
+    <p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-teal)] uppercase">1. Q1 endpoint по сценариям · baseline 4Q26 → конец 1Q27</p>
+    <div className="mt-3 grid gap-3 lg:grid-cols-3">{scenarios.map((scenario) => <section key={scenario.name} className={cn("rounded-xl border p-4", scenario.tone)}><div className="flex items-start justify-between gap-3"><div><p className="text-sm font-semibold text-white">{scenario.name}</p><p className="mt-1 text-[10px] text-[var(--wb-muted)]">GMV / CM, млн ₽ в месяц на конец 1Q27</p></div><p className="text-right text-sm font-semibold text-[var(--wb-teal)]">{scenario.gmv}<span className="text-[10px] font-normal text-white/60"> GMV</span><br/>{scenario.cm}<span className="text-[10px] font-normal text-white/60"> CM</span></p></div><div className="mt-3 space-y-2 border-t border-white/8 pt-3">{scenario.drivers.map(([driver, base, target, delta]) => <div key={driver} className="grid grid-cols-[1fr_auto] items-center gap-2"><div><p className="text-[11px] font-medium text-white">{driver}</p><p className="mt-0.5 text-[10px] text-[var(--wb-muted)]">4Q26 <span className="text-white/80">{base}</span> <span className="px-1 text-white/35">→</span> 1Q27 <span className="font-medium text-[var(--wb-teal)]">{target}</span></p></div><span className="rounded-full border border-[var(--wb-teal)]/20 bg-[var(--wb-teal)]/7 px-2 py-1 text-[10px] font-semibold text-[var(--wb-teal)]">{delta}</span></div>)}</div></section>)}</div>
+
+    <p className="mt-5 text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-orange)] uppercase">2. Декомпозиция каждого драйвера: составляющая → проблема → Q1-решение</p>
+    <div className="mt-3 grid gap-3 xl:grid-cols-3">{workstreams.map((workstream) => <section key={workstream.driver} className="rounded-xl border border-white/8 bg-white/[0.02] p-4"><div className="flex items-start justify-between gap-2"><div><p className="text-sm font-semibold text-white">{workstream.driver}</p><p className="mt-1 text-[10px] leading-4 text-[var(--wb-muted)]">{workstream.note}</p></div></div><div className="mt-3 grid grid-cols-4 gap-1 rounded-lg border border-white/8 bg-[rgba(10,18,32,0.3)] p-2 text-center"><div><p className="text-[9px] text-[var(--wb-muted)]">4Q26</p><p className="mt-1 text-xs font-semibold text-white">{workstream.baseline}</p></div>{workstream.targets.map((target, index) => <div key={target}><p className="text-[9px] text-[var(--wb-muted)]">{["ТБУ-1", "Реал.", "ТБУ-2"][index]}</p><p className="mt-1 text-xs font-semibold text-[var(--wb-teal)]">{target}</p></div>)}</div><div className="mt-3 space-y-0">{workstream.components.map(([component, problem, solution]) => <div key={component} className="border-t border-white/7 py-3 first:border-t-0 first:pt-0"><p className="text-[11px] font-semibold text-white">{component}</p><p className="mt-1 text-[10px] leading-4 text-[var(--wb-muted)]"><span className="font-medium text-[var(--wb-orange)]">Проблема:</span> {problem}</p><p className="mt-1.5 text-[10px] leading-4 text-white/85"><span className="font-medium text-[var(--wb-teal)]">Q1-решение:</span> {solution}</p></div>)}</div></section>)}</div>
+
+    <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--wb-teal)]/20 bg-[var(--wb-teal)]/5 p-3"><div className="mb-2 flex flex-wrap items-end justify-between gap-2"><p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--wb-teal)] uppercase">3. Фиксируемые конечные значения Q1</p><p className="text-[10px] text-[var(--wb-muted)]">Контракт на конец 1Q27; CM margin фиксирована на 15,6%</p></div><table className="w-full min-w-[680px] text-left"><thead className="text-[9px] font-semibold tracking-[0.1em] text-[var(--wb-muted)] uppercase"><tr><th className="pb-2 pr-2">Метрика</th><th className="pb-2 pr-2">Baseline 4Q26</th><th className="pb-2 pr-2">ТБУ-1</th><th className="pb-2 pr-2">Реалистичный</th><th className="pb-2">ТБУ-2</th></tr></thead><tbody>{finalRows.map((row, index) => <tr key={row[0]} className={cn("border-t border-white/8", index < 2 && "text-white/85")}><td className="py-2 pr-2 text-[11px] font-medium text-white">{row[0]}</td>{row.slice(1).map((value, valueIndex) => <td key={value} className={cn("py-2 pr-2 text-[11px]", valueIndex === 0 ? "text-white/80" : "font-semibold text-[var(--wb-teal)]")}>{value}</td>)}</tr>)}</tbody></table></div>
+  </VisualShell>;
 }
 
 function PlatformVisual() {
@@ -307,7 +381,7 @@ function DecisionsVisual() {
 }
 
 function Agenda({ currentIndex, onSelect }: { currentIndex: number; onSelect: (index: number) => void }) {
-  return <aside className="absolute top-[94px] right-5 left-5 z-20 max-h-[calc(100vh-150px)] overflow-y-auto rounded-2xl border border-white/10 bg-[rgba(10,18,32,0.98)] p-4 shadow-2xl backdrop-blur sm:left-auto sm:w-[410px] sm:right-8 lg:right-10"><div className="mb-3 flex items-center gap-2"><List className="size-4 text-[var(--wb-teal)]" /><div><p className="text-sm font-semibold text-white">Маршрут защиты</p><p className="text-xs text-[var(--wb-muted)]">Десять управленческих экранов</p></div></div><div className="space-y-1">{presentationSlides.map((item, index) => <button key={item.id} type="button" onClick={() => onSelect(index)} aria-current={currentIndex === index ? "step" : undefined} className={cn("flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors", currentIndex === index ? "bg-white/10" : "hover:bg-white/5")}><span className="pt-0.5 font-mono text-xs text-[var(--wb-muted)]">{String(index + 1).padStart(2, "0")}</span><span><span className="block text-sm font-medium text-white">{item.kicker.replace(/^\d+\s\/\s/, "")}</span><span className="mt-0.5 block text-xs leading-5 text-[var(--wb-muted)]">{item.title}</span></span></button>)}</div></aside>;
+  return <aside className="absolute top-[94px] right-5 left-5 z-20 max-h-[calc(100vh-150px)] overflow-y-auto rounded-2xl border border-white/10 bg-[rgba(10,18,32,0.98)] p-4 shadow-2xl backdrop-blur sm:left-auto sm:w-[410px] sm:right-8 lg:right-10"><div className="mb-3 flex items-center gap-2"><List className="size-4 text-[var(--wb-teal)]" /><div><p className="text-sm font-semibold text-white">Маршрут Q1-планирования</p><p className="text-xs text-[var(--wb-muted)]">Активные экраны; архив скрыт</p></div></div><div className="space-y-1">{activePresentationSlides.map((item, index) => <button key={item.id} type="button" onClick={() => onSelect(index)} aria-current={currentIndex === index ? "step" : undefined} className={cn("flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors", currentIndex === index ? "bg-white/10" : "hover:bg-white/5")}><span className="pt-0.5 font-mono text-xs text-[var(--wb-muted)]">{String(index + 1).padStart(2, "0")}</span><span><span className="block text-sm font-medium text-white">{item.kicker.replace(/^\d+\s\/\s/, "")}</span><span className="mt-0.5 block text-xs leading-5 text-[var(--wb-muted)]">{item.title}</span></span></button>)}</div></aside>;
 }
 
 function SpeakerNotes({ note, sources }: { note: typeof presentationNotes[number] | undefined; sources: typeof evidenceRegistry }) {

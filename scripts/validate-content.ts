@@ -182,8 +182,8 @@ if (slides && notes) {
   }
 
   const transition = slides.find((slide) => slide.id === "transition");
-  if (!transition || !transition.statement.includes("Fill Rate") || !transition.statement.includes("LT") || !transition.statement.includes("Demand")) {
-    errors.push("presentationSlides.transition: порядок работы должен оставаться Fill Rate → возвращаемость/LT → широкий Demand.");
+  if (!transition || !transition.statement.includes("Fill Rate") || !transition.statement.includes("Retention/LT") || !transition.statement.includes("CR")) {
+    errors.push("presentationSlides.transition: тактическая Q1-модель должна явно ограничиваться Fill Rate, Retention/LT и CR первого депозита.");
   }
   const economicsArchitecture = slides.find((slide) => slide.id === "economics-architecture");
   if (!economicsArchitecture || !economicsArchitecture.title.includes("не от суммы инициатив") || !economicsArchitecture.statement.includes("UGC в base plan равен нулю")) {

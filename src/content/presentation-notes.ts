@@ -15,15 +15,27 @@ export const presentationNotes: PresentationNote[] = [
   },
   {
     slideId: "transition",
-    talkTrack: "Начинаем с финансового факта октября 2026: GMV 2,462 млн ₽ и CM 0,384 млн ₽ в месяц. Затем показываем годовые цели трёх сценариев: ТБУ-1 — 8,1 млн ₽, реалистичный — 14,9 млн ₽, ТБУ-2 — 29,69 млн ₽ GMV в месяц. Март — первый ориентир марта Q1, а Q2–Q4 — плановая интерполяция выходного темпа до годовой цели; это не сумма эффектов отдельных фич.",
+    talkTrack: "Начинаем с финансового baseline 4Q26: GMV 2,462 млн ₽ и CM 0,384 млн ₽ в месяц. Затем показываем годовые цели трёх сценариев: ТБУ-1 — 8,1 млн ₽, реалистичный — 14,9 млн ₽, ТБУ-2 — 29,69 млн ₽ GMV в месяц. Q1 — первый ориентир выходного темпа, а Q2–Q4 — плановая интерполяция до годовой цели; это не сумма эффектов отдельных фич.",
     founderQuestion: "Подтверждаем ли эту последовательность: факт → годовая цель → квартальный выходной темп как единый финансовый контракт?",
     sourceIds: ["sheets-unit-economics", "sheets-portal-economics", "direct-oct-2026", "retention-2026"],
   },
   {
     slideId: "q1-step-2",
-    talkTrack: "Это квартальный рабочий контракт, а не прогноз отдельных фич. В верхнем ряду для каждого сценария зафиксированы целевые значения на конец 1Q27: Fill Rate, Retention/LT, CR первого депозита, GMV и CM. Ниже для каждого из трёх драйверов зафиксированы компоненты, проблема, Q1-решение и необходимое измерение. Известные потери Fill Rate указаны отдельно; компоненты Retention и CR без baseline остаются исследовательскими задачами, а не обещанным uplift.",
+    talkTrack: "Это квартальный рабочий контракт, а не прогноз отдельных фич. В верхнем ряду для каждого сценария зафиксированы целевые значения на конец 1Q27: Fill Rate, Retention/LT, CR первого депозита, GMV и CM. В Fill Rate оставлены только две подтверждённые проблемы — timeout и отказ блогера — и два последовательных решения. Их вклад показан в пунктах count FR и как ориентир GMV на масштабе реалистичного endpoint; финансовый эффект будет подтверждаться отдельно через GMV-weighted join. Компоненты Retention и CR без baseline остаются задачами измерения, а не обещанным uplift.",
     founderQuestion: "Подтверждаем ли Q1 endpoint по каждому сценарию и набор измерений, который нужен для управления тремя драйверами?",
     sourceIds: ["sheets-unit-economics", "sheets-portal-economics", "direct-oct-2026", "retention-2026", "fill-rate-independent-2026"],
+  },
+  {
+    slideId: "retention-detail",
+    talkTrack: "Это отдельный подробный экран Retention / LT. Baseline верхнего уровня — LT proxy 1,51; endpoint Q1 — 1,57 / 1,70 / 1,85. Вложенные baseline пока отсутствуют, поэтому не обещаем uplift от отдельных фич. В Q1 фиксируем event chain first deposit → first published ≤30 дней, closeout → next campaign и строгие RR2/RR3 без пропуска месяца. Только после общего cohort/date и customer ID появляется доказательная связь до повторного GMV и CM.",
+    founderQuestion: "Подтверждаем ли строгий retention data contract и Q1-пакет first published, closeout и cohort dashboard как условие управления LT?",
+    sourceIds: ["retention-2026", "data-contract-2026", "direct-oct-2026"],
+  },
+  {
+    slideId: "first-deposit-detail",
+    talkTrack: "Это отдельный подробный экран CR первого депозита. Baseline 4Q26 — 14,3%; endpoint Q1 — 17,1% / 19,0% / 24,2%. До появления baseline на шагах регистрации, campaign-ready, полного брифа, релевантности Supply и payment status нельзя складывать предполагаемые эффекты. В Q1 создаём event contract и устраняем только подтверждённые барьеры на пути до successful top-up.",
+    founderQuestion: "Подтверждаем ли единый first-deposit event contract и Q1-порядок: измерить drop-off → подтвердить барьер → изменить путь?",
+    sourceIds: ["direct-oct-2026", "data-contract-2026", "sheets-portal-economics"],
   },
   {
     slideId: "platform",
@@ -57,8 +69,8 @@ export const presentationNotes: PresentationNote[] = [
   },
   {
     slideId: "initiatives",
-    talkTrack: "В переразмеченной зрелой independent-когорте count FR составляет 75,83%. Timeout — 16,52 п.п., отказ блогера — 5,83 п.п., остальные подтверждённые отмены — 1,82 п.п. Приоритетный пакет сначала предотвращает ненадёжный выбор через 30-дневную пессимизацию, positive reliability tag и reliability index около 10% в WOW Score; затем automatic overbooking восстанавливает остаток timeout/отказов. Рабочая гипотеза: +4,06 п.п. count FR до 79,89%; это не прогноз GMV/CM и не сумма четырёх независимых feature effects.",
-    founderQuestion: "Подтверждаем ли Q1-пилот общего пакета надёжностного выбора + automatic overbooking и решение continue / adjust / stop по инкрементальному published rate?",
+    talkTrack: "Это подробное дерево Fill Rate только для Q1. По умолчанию открыт реалистичный сценарий: mature independent count FR 75,83%, timeout 16,52 п.п. и отказ блогера 5,83 п.п. Reliability selection предотвращает 7% пространства timeout и отказа, или +1,56 п.п.; automatic overbooking восстанавливает 12% остатка, или +2,49 п.п. Вместе это +4,06 п.п. до 79,89% count FR. Во вкладках ТБУ-1 и ТБУ-2 меняются только нормы prevention/recovery и ожидаемый Q1-сдвиг. Count FR не приравнивается к финансовому FR: доказательство к GMV — GMV-weighted join по order/campaign, затем финансовый Fill Rate и GMV endpoint.",
+    founderQuestion: "Подтверждаем ли Q1-пилот reliability selection + automatic overbooking и обязательный GMV-weighted join как критерий continue / adjust / stop?",
     sourceIds: ["fill-rate-independent-2026", "sheets-weekly-2026", "governance-model-2027"],
   },
   {

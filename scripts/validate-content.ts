@@ -176,9 +176,9 @@ if (slides && notes) {
   for (const slideId of slideIds) if (!noteSlideIds.has(slideId)) errors.push(`presentationNotes: для экрана «${slideId}» нет заметки спикера.`);
   for (const note of notes) if (!slideIds.has(note.slideId)) errors.push(`presentationNotes: slideId «${note.slideId}» не найден в presentationSlides.`);
 
-  const requiredSlideOrder = ["choice", "transition", "q1-step-2", "initiatives", "platform", "segments", "economics-architecture", "readiness", "drivers", "decisions"];
+  const requiredSlideOrder = ["choice", "transition", "q1-step-2", "initiatives", "retention-detail", "first-deposit-detail", "platform", "segments", "economics-architecture", "readiness", "drivers", "decisions"];
   if (slides.length !== requiredSlideOrder.length || slides.some((slide, index) => slide.id !== requiredSlideOrder[index])) {
-    errors.push("presentationSlides: основная защита должна сохранять согласованный порядок из 10 экранов, включая три последовательных шага финансовой модели.");
+    errors.push("presentationSlides: защита должна сохранять согласованный порядок с тремя последовательными детализациями Q1-драйверов.");
   }
 
   const transition = slides.find((slide) => slide.id === "transition");
